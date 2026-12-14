@@ -1,1288 +1,769 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HTML-101 </title>
-  <style>
-    :root {
-      --bg: #050507;
-      --paper: #0b0b0f;
-      --panel: #111117;
-      --line: #23232e;
-      --line-strong: #3a3a4a;
-      --text: #f4f4f6;
-      --muted: #8e8ea0;
-      --neon-lime: #ccff00;
-      --neon-cyan: #00f0ff;
-      --neon-red: #ff2a5f;
-      --mono: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Consolas, monospace;
-      --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      border-radius: 0 !important;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      background-color: var(--bg);
-      color: var(--text);
-      font-family: var(--sans);
-      line-height: 1.5;
-      padding-bottom: 80px;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    /* TOP STICKY TELEMETRY BAR */
-    .telemetry-bar {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(5, 5, 7, 0.94);
-      backdrop-filter: blur(6px);
-      border-bottom: 2px solid var(--neon-lime);
-    }
-
-    .telemetry-inner {
-      max-width: 860px;
-      margin: 0 auto;
-      padding: 12px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-family: var(--mono);
-      font-size: 0.8rem;
-    }
-
-    .telemetry-id {
-      font-weight: 800;
-      color: var(--neon-lime);
-      letter-spacing: 0.06em;
-    }
-
-    .telemetry-metrics {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .metric-item {
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    .metric-item span {
-      color: var(--text);
-      font-weight: 800;
-    }
-
-    .metric-item.score span {
-      color: var(--neon-lime);
-    }
-
-    .reset-link-btn {
-      background: transparent;
-      color: var(--neon-cyan);
-      border: 1px solid var(--neon-cyan);
-      font-family: var(--mono);
-      font-size: 0.76rem;
-      font-weight: 700;
-      padding: 5px 10px;
-      cursor: pointer;
-      text-transform: uppercase;
-      transition: background 0.12s ease, color 0.12s ease;
-    }
-
-    .reset-link-btn:hover {
-      background: var(--neon-cyan);
-      color: #000;
-    }
-
-    .progress-hairline {
-      width: 100%;
-      height: 3px;
-      background: var(--line);
-    }
-
-    .progress-hairline-fill {
-      height: 100%;
-      width: 0%;
-      background: var(--neon-lime);
-      transition: width 0.25s ease;
-    }
-
-    /* MAIN BRUTALIST FORM SHEET */
-    .form-sheet {
-      max-width: 860px;
-      margin: 32px auto 0;
-      padding: 0 20px;
-    }
-
-    .form-container {
-      background: var(--paper);
-      border: 2px solid var(--line-strong);
-      box-shadow: 6px 6px 0px var(--neon-lime);
-    }
-
-    /* FORM HEADER BLOCK */
-    .form-header {
-      padding: 28px 28px 24px;
-      border-bottom: 2px solid var(--line-strong);
-    }
-
-    .form-kicker {
-      font-family: var(--mono);
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: var(--neon-cyan);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      margin-bottom: 8px;
-    }
-
-    .form-title {
-      font-family: var(--mono);
-      font-size: clamp(1.35rem, 3vw, 1.85rem);
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: #ffffff;
-      margin-bottom: 10px;
-    }
-
-    .form-subtitle {
-      font-size: 0.94rem;
-      color: var(--muted);
-      max-width: 64ch;
-      margin-bottom: 20px;
-    }
-
-    .form-meta-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      border: 1px solid var(--line-strong);
-      background: var(--panel);
-      font-family: var(--mono);
-      font-size: 0.78rem;
-    }
-
-    @media (max-width: 640px) {
-      .form-meta-grid {
-        grid-template-columns: 1fr;
-      }
-      .form-header,
-      .form-field,
-      .form-footer {
-        padding-left: 18px;
-        padding-right: 18px;
-      }
-    }
-
-    .meta-cell {
-      padding: 10px 12px;
-      border-right: 1px solid var(--line-strong);
-    }
-
-    .meta-cell:last-child {
-      border-right: none;
-    }
-
-    @media (max-width: 640px) {
-      .meta-cell {
-        border-right: none;
-        border-bottom: 1px solid var(--line-strong);
-      }
-      .meta-cell:last-child {
-        border-bottom: none;
-      }
-    }
-
-    .meta-label {
-      display: block;
-      color: var(--muted);
-      font-size: 0.68rem;
-      margin-bottom: 2px;
-    }
-
-    .meta-val {
-      color: var(--text);
-      font-weight: 700;
-    }
-
-    .meta-val.neon {
-      color: var(--neon-lime);
-    }
-
-    /* INDIVIDUAL FORM QUESTION ROW */
-    .form-field {
-      padding: 26px 28px;
-      border-bottom: 1px solid var(--line);
-      position: relative;
-      transition: background 0.15s ease;
-    }
-
-    .form-field:last-child {
-      border-bottom: none;
-    }
-
-    .form-field.locked-pass {
-      border-left: 4px solid var(--neon-lime);
-      background: rgba(204, 255, 0, 0.02);
-    }
-
-    .form-field.locked-fail {
-      border-left: 4px solid var(--neon-red);
-      background: rgba(255, 42, 95, 0.025);
-    }
-
-    .field-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
-      font-family: var(--mono);
-      font-size: 0.76rem;
-    }
-
-    .field-tags {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .field-index {
-      color: var(--neon-lime);
-      font-weight: 800;
-    }
-
-    .field-topic {
-      color: var(--muted);
-      text-transform: uppercase;
-    }
-
-    .field-status {
-      font-weight: 700;
-      padding: 2px 7px;
-      border: 1px solid var(--line-strong);
-      color: var(--muted);
-      letter-spacing: 0.04em;
-    }
-
-    .field-status.status-pass {
-      border-color: var(--neon-lime);
-      color: var(--neon-lime);
-    }
-
-    .field-status.status-fail {
-      border-color: var(--neon-red);
-      color: var(--neon-red);
-    }
-
-    .field-prompt {
-      font-size: 1rem;
-      font-weight: 500;
-      color: #ffffff;
-      margin-bottom: 16px;
-      line-height: 1.55;
-    }
-
-    .code-block {
-      background: #060609;
-      border: 1px solid var(--line-strong);
-      border-left: 3px solid var(--neon-cyan);
-      color: var(--neon-cyan);
-      font-family: var(--mono);
-      font-size: 0.86rem;
-      line-height: 1.6;
-      padding: 12px 14px;
-      margin-bottom: 16px;
-      white-space: pre-wrap;
-      overflow-x: auto;
-    }
-
-    /* FORM RADIO OPTIONS */
-    .radio-group {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .radio-option {
-      width: 100%;
-      text-align: left;
-      background: var(--panel);
-      border: 1px solid var(--line-strong);
-      color: var(--text);
-      padding: 11px 14px;
-      font-family: var(--sans);
-      font-size: 0.93rem;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      transition: border-color 0.1s ease, background 0.1s ease;
-    }
-
-    .radio-option:hover:not(:disabled) {
-      border-color: var(--neon-lime);
-      background: #15151d;
-    }
-
-    .radio-option:disabled {
-      cursor: not-allowed;
-    }
-
-    .radio-box {
-      font-family: var(--mono);
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--muted);
-      flex-shrink: 0;
-    }
-
-    .radio-option:hover:not(:disabled) .radio-box {
-      color: var(--neon-lime);
-    }
-
-    .option-code {
-      font-family: var(--mono);
-      font-size: 0.86rem;
-    }
-
-    .radio-option.opt-pass {
-      border-color: var(--neon-lime);
-      background: rgba(204, 255, 0, 0.1);
-      color: #ffffff;
-      font-weight: 600;
-    }
-
-    .radio-option.opt-pass .radio-box {
-      color: var(--neon-lime);
-    }
-
-    .radio-option.opt-fail {
-      border-color: var(--neon-red);
-      background: rgba(255, 42, 95, 0.12);
-      color: #ffffff;
-    }
-
-    .radio-option.opt-fail .radio-box {
-      color: var(--neon-red);
-    }
-
-    .radio-option.opt-muted {
-      opacity: 0.4;
-    }
-
-    /* FORM TEXT INPUT */
-    .input-line {
-      background: #060609;
-      border: 1px solid var(--line-strong);
-      padding: 12px 14px;
-      font-family: var(--mono);
-      font-size: 0.92rem;
-      color: var(--neon-cyan);
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 12px;
-    }
-
-    .minimal-input {
-      background: var(--panel);
-      border: none;
-      border-bottom: 2px solid var(--neon-lime);
-      color: var(--neon-lime);
-      font-family: var(--mono);
-      font-size: 0.92rem;
-      font-weight: 700;
-      padding: 4px 8px;
-      width: 120px;
-      outline: none;
-    }
-
-    .minimal-input:focus {
-      background: #171720;
-    }
-
-    .minimal-input:disabled {
-      cursor: not-allowed;
-    }
-
-    .minimal-input.inp-pass {
-      border-bottom-color: var(--neon-lime);
-      color: var(--neon-lime);
-    }
-
-    .minimal-input.inp-fail {
-      border-bottom-color: var(--neon-red);
-      color: var(--neon-red);
-    }
-
-    /* FORM SEQUENCE BUILDER */
-    .seq-display {
-      min-height: 44px;
-      background: #060609;
-      border: 1px dashed var(--line-strong);
-      padding: 9px 12px;
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 10px;
-      font-family: var(--mono);
-    }
-
-    .seq-hint {
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
-
-    .seq-token {
-      background: rgba(204, 255, 0, 0.14);
-      border: 1px solid var(--neon-lime);
-      color: var(--neon-lime);
-      font-size: 0.84rem;
-      font-weight: 700;
-      padding: 3px 8px;
-    }
-
-    .token-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .token-btn {
-      background: var(--panel);
-      border: 1px solid var(--line-strong);
-      color: var(--neon-cyan);
-      font-family: var(--mono);
-      font-size: 0.84rem;
-      font-weight: 600;
-      padding: 6px 10px;
-      cursor: pointer;
-    }
-
-    .token-btn:hover:not(:disabled) {
-      border-color: var(--neon-cyan);
-      background: #16161f;
-    }
-
-    .token-btn:disabled {
-      opacity: 0.3;
-      cursor: not-allowed;
-    }
-
-    .control-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .lock-submit-btn {
-      background: var(--neon-lime);
-      color: #000000;
-      border: 1px solid var(--neon-lime);
-      font-family: var(--mono);
-      font-size: 0.8rem;
-      font-weight: 800;
-      padding: 7px 14px;
-      cursor: pointer;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    .lock-submit-btn:hover:not(:disabled) {
-      background: #d9ff33;
-    }
-
-    .lock-submit-btn:disabled {
-      background: transparent;
-      border-color: var(--line-strong);
-      color: var(--muted);
-      cursor: not-allowed;
-    }
-
-    .clear-seq-btn {
-      background: transparent;
-      color: var(--muted);
-      border: 1px solid var(--line-strong);
-      font-family: var(--mono);
-      font-size: 0.8rem;
-      padding: 7px 12px;
-      cursor: pointer;
-      text-transform: uppercase;
-    }
-
-    .clear-seq-btn:hover:not(:disabled) {
-      color: var(--text);
-      border-color: var(--text);
-    }
-
-    .clear-seq-btn:disabled {
-      opacity: 0.3;
-      cursor: not-allowed;
-    }
-
-    /* INLINE DIAGNOSTIC NOTE */
-    .field-note {
-      margin-top: 14px;
-      padding: 10px 12px;
-      border-left: 2px solid var(--line-strong);
-      background: #08080c;
-      font-size: 0.86rem;
-      color: #d4d4dc;
-      display: none;
-    }
-
-    .field-note.show {
-      display: block;
-    }
-
-    .field-note.note-pass {
-      border-left-color: var(--neon-lime);
-    }
-
-    .field-note.note-fail {
-      border-left-color: var(--neon-red);
-    }
-
-    .field-note strong {
-      font-family: var(--mono);
-      font-size: 0.8rem;
-    }
-
-    .field-note.note-pass strong {
-      color: var(--neon-lime);
-    }
-
-    .field-note.note-fail strong {
-      color: var(--neon-red);
-    }
-
-    .rendered-strip {
-      margin-top: 8px;
-      padding: 8px 10px;
-      background: #ffffff;
-      color: #09090b;
-      border: 1px solid var(--line-strong);
-      font-size: 0.86rem;
-    }
-
-    .rendered-label {
-      font-family: var(--mono);
-      font-size: 0.68rem;
-      font-weight: 700;
-      color: #52525b;
-      text-transform: uppercase;
-      display: block;
-      margin-bottom: 3px;
-    }
-
-    /* FORM SUBMISSION FOOTER RECEIPT */
-    .form-footer {
-      padding: 28px;
-      border-top: 2px solid var(--line-strong);
-      background: #08080b;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
-
-    .receipt-heading {
-      font-family: var(--mono);
-      font-size: 0.95rem;
-      font-weight: 800;
-      color: var(--neon-lime);
-      margin-bottom: 4px;
-      text-transform: uppercase;
-    }
-
-    .receipt-sub {
-      font-size: 0.88rem;
-      color: var(--muted);
-    }
-
-    .receipt-score {
-      font-family: var(--mono);
-      font-size: 1.4rem;
-      font-weight: 800;
-      color: #000;
-      background: var(--neon-lime);
-      padding: 10px 18px;
-      border: 1px solid var(--neon-lime);
-    }
-
-    .jump-btn {
-      margin-top: 10px;
-      background: transparent;
-      color: var(--neon-red);
-      border: 1px solid var(--neon-red);
-      font-family: var(--mono);
-      font-size: 0.76rem;
-      font-weight: 700;
-      padding: 5px 10px;
-      cursor: pointer;
-      text-transform: uppercase;
-    }
-
-    .jump-btn:hover {
-      background: var(--neon-red);
-      color: #fff;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SQA National 5 Computing Science - Web Design & Development</title>
+<style>
+  * {
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+  body {
+    background-color: #e2e8f0;
+    color: #0f172a;
+    margin: 0;
+    padding: 20px;
+  }
+  .paper {
+    max-width: 860px;
+    margin: 0 auto;
+    background: #ffffff;
+    border: 1px solid #94a3b8;
+    padding: 28px 38px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+  }
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #000;
+    padding-bottom: 10px;
+    margin-bottom: 22px;
+    position: sticky;
+    top: 0;
+    background: #fff;
+    z-index: 50;
+  }
+  .paper-info {
+    font-size: 14px;
+    font-weight: bold;
+  }
+  .timer {
+    background: #000;
+    color: #fff;
+    padding: 5px 12px;
+    font-family: 'Courier New', monospace;
+    font-size: 17px;
+    font-weight: bold;
+  }
+  .timer.low {
+    background: #dc2626;
+  }
+  .question-section {
+    margin-bottom: 34px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid #cbd5e1;
+  }
+  .q-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 10px;
+  }
+  .q-num {
+    font-weight: bold;
+    font-size: 15.5px;
+    min-width: 34px;
+  }
+  .sub-num {
+    font-weight: bold;
+    font-size: 15px;
+    min-width: 30px;
+  }
+  .q-body {
+    flex: 1;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  .marks-col {
+    font-weight: bold;
+    font-size: 15px;
+    margin-left: 18px;
+    padding-left: 12px;
+    border-left: 1px solid #94a3b8;
+    min-width: 50px;
+    text-align: right;
+  }
+  .indent-1 {
+    margin-left: 34px;
+  }
+  .indent-2 {
+    margin-left: 64px;
+  }
+  .feedback-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 14px 0 16px 34px;
+  }
+  .feedback-cards.two-col {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .card {
+    border: 1px solid #000;
+    padding: 12px;
+    font-size: 14px;
+    text-align: center;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1.4;
+  }
+  .spec-box {
+    border: 1px solid #000;
+    padding: 14px 16px;
+    margin: 12px 0 16px 64px;
+    font-size: 14.5px;
+    line-height: 1.5;
+    background: #fafafa;
+  }
+  .sqa-line {
+    width: 100%;
+    border: none;
+    border-bottom: 1px solid #000;
+    padding: 6px 4px;
+    font-size: 14.5px;
+    margin-bottom: 14px;
+    outline: none;
+    background: transparent;
+  }
+  .sqa-line:focus {
+    border-bottom: 2px solid #0284c7;
+    background: #f8fafc;
+  }
+  .diagram-box {
+    margin: 14px 0 16px 64px;
+    border: 1px solid #cbd5e1;
+    padding: 16px;
+    display: flex;
+    justify-content: center;
+    background: #fff;
+  }
+  .wireframe-box {
+    margin: 14px 0 16px 64px;
+    border: 2px solid #3b82f6;
+    max-width: 470px;
+    background: #fff;
+  }
+  .wf-header {
+    background: #3b82f6;
+    color: #fff;
+    padding: 5px 10px;
+    text-align: right;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+  }
+  .wf-content {
+    padding: 16px;
+  }
+  .wf-heading {
+    text-align: center;
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 12px;
+  }
+  .wf-text-rect {
+    border: 1px solid #000;
+    padding: 8px 10px;
+    font-size: 13.5px;
+    margin-bottom: 12px;
+  }
+  .wf-media-rect {
+    border: 1px solid #000;
+    width: 210px;
+    height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13.5px;
+    margin-bottom: 12px;
+    position: relative;
+    background: linear-gradient(to top right, transparent calc(50% - 1px), #000, transparent calc(50% + 1px)),
+                linear-gradient(to bottom right, transparent calc(50% - 1px), #000, transparent calc(50% + 1px));
+  }
+  .wf-media-label {
+    background: #fff;
+    padding: 2px 6px;
+  }
+  .wf-link {
+    color: #1d4ed8;
+    text-decoration: underline;
+    font-size: 13.5px;
+    display: block;
+    margin-top: 6px;
+  }
+  .interactive-grid {
+    margin: 14px 0 16px 64px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 560px;
+  }
+  .select-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid #cbd5e1;
+    padding: 8px 12px;
+    background: #f8fafc;
+    font-size: 14px;
+  }
+  .select-row select {
+    padding: 5px 8px;
+    font-size: 14px;
+    width: 58%;
+  }
+  .ms-box {
+    display: none;
+    margin: 10px 0 14px 64px;
+    padding: 12px 15px;
+    background: #f0fdf4;
+    border-left: 4px solid #16a34a;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .ms-box.no-sub {
+    margin-left: 34px;
+  }
+  .mark-selector {
+    margin-top: 8px;
+    display: inline-block;
+    background: #fff;
+    border: 1px solid #94a3b8;
+    padding: 4px 8px;
+    font-size: 13px;
+    font-weight: bold;
+  }
+  .btn-bar {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 24px;
+  }
+  .btn {
+    background: #000;
+    color: #fff;
+    border: none;
+    padding: 11px 22px;
+    font-size: 14.5px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  .btn:hover {
+    background: #334155;
+  }
+  .btn-reset {
+    background: #64748b;
+  }
+  .result-panel {
+    display: none;
+    background: #0f172a;
+    color: #fff;
+    padding: 16px 22px;
+    margin-bottom: 22px;
+    border-left: 5px solid #22c55e;
+  }
+  @media print {
+    .top-bar, .btn-bar { display: none; }
+    body { background: #fff; padding: 0; }
+    .paper { border: none; box-shadow: none; }
+  }
+</style>
 </head>
 <body>
 
-  <!-- MINIMAL STICKY TELEMETRY -->
-  <div class="telemetry-bar">
-    <div class="telemetry-inner">
-      <div class="telemetry-id">FORM // HTML-101</div>
-      <div class="telemetry-metrics">
-        <div class="metric-item">LOCKED: <span id="statLocked">0/20</span></div>
-        <div class="metric-item score">SCORE: <span id="statScore">0/20</span></div>
-        <button type="button" class="reset-link-btn" id="resetFormBtn">RESET FORM</button>
+<div class="paper">
+  <div class="top-bar">
+    <div class="paper-info">SQA National 5 Computing Science &bull; Web Design and Development &bull; 15 Marks</div>
+    <div class="timer" id="timerDisplay">15:00</div>
+  </div>
+
+  <div class="result-panel" id="resultPanel">
+    <div style="font-size:18px; font-weight:bold;" id="totalScoreDisplay">Score: 0 / 15</div>
+    <div style="font-size:13.5px; margin-top:4px; color:#cbd5e1;">Compare your responses against the SQA Marking Instructions shown beneath each part.</div>
+  </div>
+
+  <!-- QUESTION 19 -->
+  <div class="question-section">
+    <div class="q-row">
+      <div class="q-num">19.</div>
+      <div class="q-body">Visitors to a farm park gave the following feedback.</div>
+      <div class="marks-col">Marks</div>
+    </div>
+
+    <div class="feedback-cards">
+      <div class="card">'My children would have liked to see pictures and videos of the farm before our visit'</div>
+      <div class="card">'It would have been useful to know the opening time before we got there'</div>
+      <div class="card">'It would be better if I could prebook an animal experience as there were no spaces left when I got there'</div>
+    </div>
+    <div class="feedback-cards two-col" style="max-width: 520px; margin-left: auto; margin-right: auto;">
+      <div class="card">'I didn't know the price of tickets before I arrived'</div>
+      <div class="card">'I wish I had known about the farm shop and the products it sells'</div>
+    </div>
+
+    <div class="q-row indent-1">
+      <div class="sub-num">(a)</div>
+      <div class="q-body">
+        The farm park decides to create a website that takes account of this feedback.<br>
+        Use the information above to create <strong>two functional requirements</strong> for the website.
+      </div>
+      <div class="marks-col">2</div>
+    </div>
+
+    <div class="indent-2">
+      <div style="font-size:14.5px; margin-bottom:4px;">Functional requirement 1</div>
+      <input type="text" class="sqa-line" id="q19a_1">
+      <div style="font-size:14.5px; margin-bottom:4px;">Functional requirement 2</div>
+      <input type="text" class="sqa-line" id="q19a_2">
+    </div>
+
+    <div class="ms-box" id="ms_19a">
+      <strong>SQA Marking Instructions (2 marks — 1 mark per valid functional requirement, max 2):</strong><br>
+      &bull; Display pictures and/or videos of the farm<br>
+      &bull; Display / provide opening times<br>
+      &bull; Allow users to prebook an animal experience (and update/check available spaces)<br>
+      &bull; Display ticket prices<br>
+      &bull; Display information/prices about the farm shop and the products it sells<br>
+      <div class="mark-selector">
+        Marks awarded:
+        <select id="s_19a" onchange="updateScore()">
+          <option value="0">0</option>
+          <option value="1">1</option>
+          <option value="2">2</option>
+        </select> / 2
       </div>
     </div>
-    <div class="progress-hairline">
-      <div class="progress-hairline-fill" id="progressFill"></div>
+
+    <div class="q-row indent-1" style="margin-top:18px;">
+      <div class="sub-num">(b)</div>
+      <div class="q-body">
+        Gone Away Travel would like to improve their website based on user feedback.<br>
+        A sample of the feedback is shown below.
+      </div>
+      <div class="marks-col"></div>
+    </div>
+
+    <div class="spec-box">
+      'It would be fun to listen to clips of useful local phrases for each holiday location.'<br>
+      'I felt really bored while using your website. Booking a holiday should be fun.'<br>
+      'I got stuck on the Naples page!'
+    </div>
+
+    <div class="indent-2">
+      <div class="q-row" style="margin-left:0;">
+        <div class="q-body">Identify <strong>one functional requirement</strong> that should be added to the website based on the feedback above.</div>
+        <div class="marks-col">1</div>
+      </div>
+      <input type="text" class="sqa-line" id="q19b_1">
+    </div>
+
+    <div class="ms-box" id="ms_19b">
+      <strong>SQA Marking Instructions (1 mark):</strong><br>
+      &bull; Play audio clips of local phrases for each holiday location<br>
+      &bull; Add navigation link(s) from the Naples page back to the home page / other pages<br>
+      <div class="mark-selector">
+        Marks awarded:
+        <select id="s_19b" onchange="updateScore()">
+          <option value="0">0</option>
+          <option value="1">1</option>
+        </select> / 1
+      </div>
+    </div>
+
+    <div class="q-row indent-1" style="margin-top:18px;">
+      <div class="sub-num">(c)</div>
+      <div class="q-body">
+        The Vulpes fox charity would like a website to increase public knowledge of foxes.<br>
+        The following content is required.
+      </div>
+      <div class="marks-col"></div>
+    </div>
+
+    <div class="spec-box">
+      The website will have pages about different types of foxes where users can view pictures and listen to the sounds made by each fox. The charity logo needs to be visible at the top of each page.
+    </div>
+
+    <div class="indent-2">
+      <div class="q-row" style="margin-left:0;">
+        <div class="q-body">Identify a <strong>functional requirement</strong> of the above website.</div>
+        <div class="marks-col">1</div>
+      </div>
+      <input type="text" class="sqa-line" id="q19c_1">
+    </div>
+
+    <div class="ms-box" id="ms_19c">
+      <strong>SQA Marking Instructions (1 mark):</strong><br>
+      &bull; Display pictures of different types of foxes<br>
+      &bull; Play audio / sounds made by each fox<br>
+      &bull; Links to pages about different types of foxes<br>
+      <em>(Note: Placing the charity logo at the top of each page is a UI/layout design requirement rather than a functional process.)</em><br>
+      <div class="mark-selector">
+        Marks awarded:
+        <select id="s_19c" onchange="updateScore()">
+          <option value="0">0</option>
+          <option value="1">1</option>
+        </select> / 1
+      </div>
     </div>
   </div>
 
-  <!-- SINGLE-PAGE BRUTALIST MINIMAL FORM -->
-  <main class="form-sheet">
-    <form class="form-container" id="quizForm" onsubmit="return false;">
-      <header class="form-header">
-        <div class="form-kicker">[ DIAGNOSTIC ASSESSMENT // SINGLE-PAGE SHEET ]</div>
-        <h1 class="form-title">BASIC HTML TAGS — UP TO LINKS &amp; IMAGES</h1>
-        <p class="form-subtitle">
-          Complete all 20 problem-based fields below on this single page. Each response locks permanently upon selection or submission—no edits permitted once locked.
-        </p>
-        <div class="form-meta-grid">
-          <div class="meta-cell">
-            <span class="meta-label">SCOPE</span>
-            <span class="meta-val">STRUCTURE &rarr; &lt;A&gt; &amp; &lt;IMG&gt;</span>
-          </div>
-          <div class="meta-cell">
-            <span class="meta-label">DIFFICULTY / ITEMS</span>
-            <span class="meta-val">EASY // 20 FIELDS</span>
-          </div>
-          <div class="meta-cell">
-            <span class="meta-label">EDIT POLICY</span>
-            <span class="meta-val neon">STRICT SINGLE-LOCK</span>
-          </div>
+  <!-- QUESTION 20 -->
+  <div class="question-section">
+    <div class="q-row">
+      <div class="q-num">20.</div>
+      <div class="q-body">
+        Catwalk Clothes are designing a new website. Customers should be able to search for products, add products to a virtual basket, check out/order items, save a wishlist of products, view and write product reviews, view items on sale, and contact the company.<br><br>
+        The homepage links to different clothing categories and featured products, and users can return to the homepage from any product page. Every page has a search button, login/sign up button, and basket button. The basket page links to checkout, and checkout links back to the basket. The website accesses a database with <strong>User</strong> and <strong>Product</strong> tables.
+      </div>
+      <div class="marks-col">Marks</div>
+    </div>
+
+    <div class="q-row indent-1">
+      <div class="sub-num">(a)</div>
+      <div class="q-body">State <strong>two end-user requirements</strong> for the Catwalk Clothes website.</div>
+      <div class="marks-col">2</div>
+    </div>
+    <div class="indent-2">
+      <div style="font-size:14.5px; margin-bottom:4px;">End-user requirement 1</div>
+      <input type="text" class="sqa-line" id="q20a_1">
+      <div style="font-size:14.5px; margin-bottom:4px;">End-user requirement 2</div>
+      <input type="text" class="sqa-line" id="q20a_2">
+    </div>
+    <div class="ms-box" id="ms_20a">
+      <strong>SQA Marking Instructions (2 marks — 1 mark per valid end-user task, max 2):</strong><br>
+      Customers should be able to: search for products; add products to a virtual basket; check out/order; save a wishlist; see product reviews; review a product; view products on sale; contact/get help.<br>
+      <div class="mark-selector">
+        Marks awarded:
+        <select id="s_20a" onchange="updateScore()">
+          <option value="0">0</option>
+          <option value="1">1</option>
+          <option value="2">2</option>
+        </select> / 2
+      </div>
+    </div>
+
+    <div class="q-row indent-1" style="margin-top:16px;">
+      <div class="sub-num">(b)</div>
+      <div class="q-body">Describe <strong>two</strong> database interactions required as part of the functional requirements for the Catwalk Clothes website.</div>
+      <div class="marks-col">2</div>
+    </div>
+    <div class="indent-2">
+      <div style="font-size:14.5px; margin-bottom:4px;">Database interaction 1</div>
+      <input type="text" class="sqa-line" id="q20b_1">
+      <div style="font-size:14.5px; margin-bottom:4px;">Database interaction 2</div>
+      <input type="text" class="sqa-line" id="q20b_2">
+    </div>
+    <div class="ms-box" id="ms_20b">
+      <strong>SQA Marking Instructions (2 marks — 1 mark per valid table + operation):</strong><br>
+      &bull; User table: new user sign up / existing user sign in / record order item<br>
+      &bull; Product table: search products / retrieve product details / update stock when ordering an item<br>
+      <div class="mark-selector">
+        Marks awarded:
+        <select id="s_20b" onchange="updateScore()">
+          <option value="0">0</option>
+          <option value="1">1</option>
+          <option value="2">2</option>
+        </select> / 2
+      </div>
+    </div>
+  </div>
+
+  <!-- QUESTION 21 -->
+  <div class="question-section">
+    <div class="q-row">
+      <div class="q-num">21.</div>
+      <div class="q-body">
+        A developer produces a navigational structure diagram and a wireframe during the design stage of a website.
+      </div>
+      <div class="marks-col">Marks</div>
+    </div>
+
+    <div class="q-row indent-1">
+      <div class="sub-num">(a)</div>
+      <div class="q-body">Examine the website navigational structure diagram below.</div>
+      <div class="marks-col"></div>
+    </div>
+
+    <div class="diagram-box">
+      <svg width="520" height="210" viewBox="0 0 520 210">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#000"/>
+          </marker>
+        </defs>
+        <rect x="195" y="15" width="110" height="55" fill="#fff" stroke="#000" stroke-width="1.5"/>
+        <text x="250" y="38" text-anchor="middle" font-size="14">Home</text>
+        <text x="250" y="56" text-anchor="middle" font-size="14">Page</text>
+
+        <rect x="365" y="15" width="145" height="55" fill="#fff" stroke="#000" stroke-width="1.5"/>
+        <text x="437" y="38" text-anchor="middle" font-size="13.5">Another website</text>
+        <text x="437" y="56" text-anchor="middle" font-size="12.5" font-style="italic">(external link)</text>
+
+        <line x1="305" y1="42" x2="361" y2="42" stroke="#000" stroke-width="2" marker-end="url(#arr)"/>
+
+        <rect x="20" y="135" width="95" height="55" fill="#fff" stroke="#000" stroke-width="1.5"/>
+        <text x="67" y="158" text-anchor="middle" font-size="14">Page</text>
+        <text x="67" y="176" text-anchor="middle" font-size="14">1</text>
+
+        <rect x="145" y="135" width="95" height="55" fill="#fff" stroke="#000" stroke-width="1.5"/>
+        <text x="192" y="158" text-anchor="middle" font-size="14">Page</text>
+        <text x="192" y="176" text-anchor="middle" font-size="14">2</text>
+
+        <rect x="270" y="135" width="95" height="55" fill="#fff" stroke="#000" stroke-width="1.5"/>
+        <text x="317" y="158" text-anchor="middle" font-size="14">Page</text>
+        <text x="317" y="176" text-anchor="middle" font-size="14">3</text>
+
+        <rect x="395" y="135" width="95" height="55" fill="#fff" stroke="#000" stroke-width="1.5"/>
+        <text x="442" y="158" text-anchor="middle" font-size="14">Page</text>
+        <text x="442" y="176" text-anchor="middle" font-size="14">4</text>
+
+        <line x1="205" y1="70" x2="75" y2="132" stroke="#000" stroke-width="2" marker-start="url(#arr)" marker-end="url(#arr)"/>
+        <line x1="230" y1="70" x2="195" y2="132" stroke="#000" stroke-width="2" marker-start="url(#arr)" marker-end="url(#arr)"/>
+        <line x1="270" y1="70" x2="315" y2="132" stroke="#000" stroke-width="2" marker-start="url(#arr)" marker-end="url(#arr)"/>
+        <line x1="295" y1="70" x2="435" y2="132" stroke="#000" stroke-width="2" marker-start="url(#arr)" marker-end="url(#arr)"/>
+      </svg>
+    </div>
+
+    <div class="indent-2">
+      <div class="q-row" style="margin-left:0;">
+        <div class="q-body">Explain what the arrows between <strong>Home Page</strong> and <strong>Page 1</strong> indicate compared to the arrow between <strong>Home Page</strong> and <strong>Another website</strong>.</div>
+        <div class="marks-col">2</div>
+      </div>
+      <input type="text" class="sqa-line" id="q21a_1">
+      <input type="text" class="sqa-line" id="q21a_2">
+    </div>
+
+    <div class="ms-box" id="ms_21a">
+      <strong>SQA Marking Instructions (2 marks):</strong><br>
+      &bull; The double-headed arrow between Home Page and Page 1 indicates a two-way internal link (users can navigate from Home Page to Page 1 and back to Home Page). (1 mark)<br>
+      &bull; The single-headed arrow to Another website indicates a one-way external link (users can navigate to the external site, which does not link back). (1 mark)<br>
+      <div class="mark-selector">
+        Marks awarded:
+        <select id="s_21a" onchange="updateScore()">
+          <option value="0">0</option>
+          <option value="1">1</option>
+          <option value="2">2</option>
+        </select> / 2
+      </div>
+    </div>
+
+    <div class="q-row indent-1" style="margin-top:18px;">
+      <div class="sub-num">(b)</div>
+      <div class="q-body">Examine the wireframe design for the Home Page shown below.</div>
+      <div class="marks-col"></div>
+    </div>
+
+    <div class="wireframe-box">
+      <div class="wf-header">&minus; &square; &times;</div>
+      <div class="wf-content">
+        <div class="wf-heading">Page Heading</div>
+        <div class="wf-text-rect">Intro paragraph text</div>
+        <div class="wf-media-rect"><span class="wf-media-label">picture-1.jpg</span></div>
+        <div style="font-size:13.5px; margin-bottom:10px;">
+          List options:<br>
+          &bull; item 1<br>
+          &bull; Item 2<br>
+          &bull; Item 3
         </div>
-      </header>
+        <a class="wf-link">Internal link to page 1</a>
+        <a class="wf-link">External link to www.interesting-page.com</a>
+      </div>
+    </div>
 
-      <!-- 20 FORM FIELDS RENDERED HERE -->
-      <div id="formFieldsContainer"></div>
+    <div class="indent-2">
+      <div class="q-row" style="margin-left:0;">
+        <div class="q-body">Match each feature shown in the wireframe above to the design element it demonstrates.</div>
+        <div class="marks-col">3</div>
+      </div>
 
-      <!-- FORM RECEIPT FOOTER -->
-      <footer class="form-footer">
-        <div>
-          <div class="receipt-heading" id="receiptHeading">STATUS: 0 OF 20 FIELDS LOCKED</div>
-          <div class="receipt-sub" id="receiptSub">Submit every field above to finalize your diagnostic score.</div>
-          <div id="jumpContainer"></div>
+      <div class="interactive-grid" style="margin-left:0;">
+        <div class="select-row">
+          <span><strong>1.</strong> <code>picture-1.jpg</code></span>
+          <select id="wf_m1">
+            <option value="">-- Select --</option>
+            <option value="fmt">File format of the media</option>
+            <option value="nav">Navigational links</option>
+            <option value="pos">Relative vertical positioning of media</option>
+            <option value="con">Consistency across multiple pages</option>
+          </select>
         </div>
-        <div class="receipt-score" id="receiptScore">0 / 20 (0%)</div>
-      </footer>
-    </form>
-  </main>
+        <div class="select-row">
+          <span><strong>2.</strong> Image placed below intro paragraph and above list</span>
+          <select id="wf_m2">
+            <option value="">-- Select --</option>
+            <option value="fmt">File format of the media</option>
+            <option value="nav">Navigational links</option>
+            <option value="pos">Relative vertical positioning of media</option>
+            <option value="con">Consistency across multiple pages</option>
+          </select>
+        </div>
+        <div class="select-row">
+          <span><strong>3.</strong> Internal link to page 1 &amp; External link</span>
+          <select id="wf_m3">
+            <option value="">-- Select --</option>
+            <option value="fmt">File format of the media</option>
+            <option value="nav">Navigational links</option>
+            <option value="pos">Relative vertical positioning of media</option>
+            <option value="con">Consistency across multiple pages</option>
+          </select>
+        </div>
+      </div>
+    </div>
 
-  <script>
-    const questions = [
-      {
-        id: 1,
-        type: "radio",
-        topic: "Document Structure",
-        prompt: "Maya put <h1>My Portfolio</h1> inside <body>, so it appears on the page, but the browser tab still says 'index.html'. Where should she add <title>My Portfolio</title>?",
-        options: [
-          { text: "Inside the <head> section", correct: true },
-          { text: "Inside <body> directly above <h1>", correct: false },
-          { text: "Before the <!DOCTYPE html> declaration", correct: false },
-          { text: "Nested inside the <h1> tag", correct: false }
-        ],
-        explanation: "<title> belongs inside <head>; it sets the browser tab label rather than page content.",
-        previewHTML: "Browser tab title set to <strong>My Portfolio</strong>."
-      },
-      {
-        id: 2,
-        type: "input",
-        topic: "Document Structure",
-        prompt: "Line 1 of an HTML5 file declares the document type for the browser. Enter the missing keyword:",
-        prefix: "<!",
-        suffix: " html>",
-        placeholder: "keyword",
-        accepted: ["doctype", "<!doctype html>"],
-        displayAnswer: "DOCTYPE",
-        explanation: "<!DOCTYPE html> goes at the very top of the file so browsers render in HTML5 standards mode."
-      },
-      {
-        id: 3,
-        type: "radio",
-        topic: "Document Structure",
-        prompt: "Alex opened this HTML file in a browser, but the viewport is completely blank. Why didn't the paragraph render?",
-        code: "<html>\n  <head>\n    <p>Welcome to my shop!</p>\n  </head>\n</html>",
-        options: [
-          { text: "Visible tags like <p> must be placed inside <body>, not <head>", correct: true },
-          { text: "<p> elements cannot contain exclamation marks", correct: false },
-          { text: "<html> must be written in uppercase letters", correct: false },
-          { text: "<head> requires an href attribute first", correct: false }
-        ],
-        explanation: "Only metadata belongs in <head>. All visible content must live inside <body>."
-      },
-      {
-        id: 4,
-        type: "radio",
-        topic: "Headings",
-        prompt: "On an article page, 'Space Travel' is the main headline and 'Mars Base' is a section subheading underneath. Which tag pair fits best?",
-        options: [
-          { text: "<h1>Space Travel</h1> and <h2>Mars Base</h2>", isCode: true, correct: true },
-          { text: "<h6>Space Travel</h6> and <h1>Mars Base</h1>", isCode: true, correct: false },
-          { text: "<head>Space Travel</head> and <p>Mars Base</p>", isCode: true, correct: false },
-          { text: "<title>Space Travel</title> and <h5>Mars Base</h5>", isCode: true, correct: false }
-        ],
-        explanation: "<h1> is the primary top-level heading; <h2> defines major section subheadings.",
-        previewHTML: "<h3 style='margin:0 0 2px;'>Space Travel</h3><h4 style='margin:0;color:#52525b;'>Mars Base</h4>"
-      },
-      {
-        id: 5,
-        type: "sequence",
-        topic: "Paragraphs",
-        prompt: "Select the tokens in order to construct a valid paragraph displaying: Hello World",
-        tokens: ["</p>", "Hello World", "<p>"],
-        correctOrder: ["<p>", "Hello World", "</p>"],
-        explanation: "An HTML paragraph wraps text between an opening <p> tag and a closing </p> tag.",
-        previewHTML: "<p style='margin:0;'>Hello World</p>"
-      },
-      {
-        id: 6,
-        type: "radio",
-        topic: "Line Breaks",
-        prompt: "Sam pressed Enter inside his editor like this. How does the browser display it, and how can he force 'Line 2' onto a new line?",
-        code: "<p>Line 1\nLine 2</p>",
-        options: [
-          { text: "Renders on one line; insert <br> right after Line 1", correct: true },
-          { text: "Automatically renders on two separate lines", correct: false },
-          { text: "Renders on one line; insert <lb> after Line 1", correct: false },
-          { text: "Throws a syntax error until </br> is added", correct: false }
-        ],
-        explanation: "HTML collapses source newlines into a single space. Use the empty <br> tag to break lines.",
-        previewHTML: "Line 1<br>Line 2"
-      },
-      {
-        id: 7,
-        type: "input",
-        topic: "Dividers",
-        prompt: "Insert a horizontal divider line between two sections. Enter the 2-letter HTML tag name:",
-        prefix: "<",
-        suffix: ">",
-        placeholder: "tag",
-        accepted: ["hr", "<hr>"],
-        displayAnswer: "hr",
-        explanation: "<hr> (Horizontal Rule) draws a horizontal divider line across the container.",
-        previewHTML: "<span>Part 1</span><hr style='margin:5px 0;'><span>Part 2</span>"
-      },
-      {
-        id: 8,
-        type: "radio",
-        topic: "Text Formatting",
-        prompt: "You want the warning word HOT! in bold inside <p>Careful, pan is ___!</p>. Which snippet works?",
-        options: [
-          { text: "<b>HOT!</b>", isCode: true, correct: true },
-          { text: "<bold>HOT!</bold>", isCode: true, correct: false },
-          { text: "<i>HOT!</i>", isCode: true, correct: false },
-          { text: "<u>HOT!</u>", isCode: true, correct: false }
-        ],
-        explanation: "Use <b> (or <strong>) for bold text—HTML does not define a <bold> tag.",
-        previewHTML: "Careful, pan is <b>HOT!</b>"
-      },
-      {
-        id: 9,
-        type: "radio",
-        topic: "Text Formatting",
-        prompt: "Liam wrote <italic>Inception</italic>, but the browser rendered plain unstyled text. Which tag should replace <italic>?",
-        options: [
-          { text: "<i>Inception</i>", isCode: true, correct: true },
-          { text: "<u>Inception</u>", isCode: true, correct: false },
-          { text: "<b>Inception</b>", isCode: true, correct: false },
-          { text: "<it>Inception</it>", isCode: true, correct: false }
-        ],
-        explanation: "<i> (or <em>) italicizes text. Browsers ignore unknown tags like <italic>.",
-        previewHTML: "Movie: <i>Inception</i>"
-      },
-      {
-        id: 10,
-        type: "input",
-        topic: "Text Formatting",
-        prompt: "Complete the closing tag so only the word 'Note' is underlined:",
-        prefix: "<u>Note</",
-        suffix: "> Read first.",
-        placeholder: "tag",
-        accepted: ["u", "</u>"],
-        displayAnswer: "u",
-        explanation: "Close the <u> tag with </u> immediately after the underlined word.",
-        previewHTML: "<u>Note</u> Read first."
-      },
-      {
-        id: 11,
-        type: "radio",
-        topic: "Lists",
-        prompt: "Build a bulleted packing list (Tent, Map) where order doesn't matter. Which code produces bullet points?",
-        options: [
-          { text: "<ul><li>Tent</li><li>Map</li></ul>", isCode: true, correct: true },
-          { text: "<ol><li>Tent</li><li>Map</li></ol>", isCode: true, correct: false },
-          { text: "<list><item>Tent</item><item>Map</item></list>", isCode: true, correct: false },
-          { text: "<ul><p>Tent</p><p>Map</p></ul>", isCode: true, correct: false }
-        ],
-        explanation: "<ul> (Unordered List) creates bullets, with each entry wrapped inside <li>.",
-        previewHTML: "<ul style='margin-left:18px;'><li>Tent</li><li>Map</li></ul>"
-      },
-      {
-        id: 12,
-        type: "radio",
-        topic: "Lists",
-        prompt: "Why won't this Top 2 Games numbered list render properly?",
-        code: "<ol>\n  <ul>Minecraft</ul>\n  <ul>Tetris</ul>\n</ol>",
-        options: [
-          { text: "Items inside <ol> must use <li>...</li> instead of <ul>", correct: true },
-          { text: "<ol> only creates bullet points, never numbers", correct: false },
-          { text: "Numbered lists require <nl> instead of <ol>", correct: false },
-          { text: "<ol> needs a type='1' attribute to render", correct: false }
-        ],
-        explanation: "Both <ol> and <ul> require <li> (List Item) tags around every individual item."
-      },
-      {
-        id: 13,
-        type: "sequence",
-        topic: "Links",
-        prompt: "Assemble a clickable link to https://google.com with the visible text: Search",
-        tokens: ["Search", "<a href=\"https://google.com\">", "</a>"],
-        correctOrder: ["<a href=\"https://google.com\">", "Search", "</a>"],
-        explanation: "Anchor links wrap the clickable label between <a href=\"URL\"> and </a>.",
-        previewHTML: "<a href='#' onclick='return false;' style='color:#2563eb;text-decoration:underline;'>Search</a>"
-      },
-      {
-        id: 14,
-        type: "radio",
-        topic: "Links",
-        prompt: "Priya wrote this link, and 'Wikipedia' appears on screen, but clicking it does nothing. What is the fix?",
-        code: "<a src=\"https://wikipedia.org\">Wikipedia</a>",
-        options: [
-          { text: "Change src to href", correct: true },
-          { text: "Change <a> to <link>", correct: false },
-          { text: "Change <a> to <url>", correct: false },
-          { text: "Add alt=\"Wikipedia\" inside <a>", correct: false }
-        ],
-        explanation: "<a> tags use href for the destination URL—src is used for <img> elements."
-      },
-      {
-        id: 15,
-        type: "input",
-        topic: "Links",
-        prompt: "Make this external link open in a new browser tab instead of replacing the current page:",
-        prefix: "<a href=\"https://example.com\" target=\"",
-        suffix: "\">Help</a>",
-        placeholder: "_value",
-        accepted: ["_blank"],
-        displayAnswer: "_blank",
-        explanation: "target=\"_blank\" instructs the browser to open the URL in a new tab."
-      },
-      {
-        id: 16,
-        type: "radio",
-        topic: "Links",
-        prompt: "Your folder contains index.html and contact.html side by side. Which tag links from index.html to contact.html?",
-        options: [
-          { text: "<a href=\"contact.html\">Contact</a>", isCode: true, correct: true },
-          { text: "<a href=\"contact\">Contact</a>", isCode: true, correct: false },
-          { text: "<link href=\"contact.html\">Contact</link>", isCode: true, correct: false },
-          { text: "<img href=\"contact.html\" alt=\"Contact\">", isCode: true, correct: false }
-        ],
-        explanation: "Relative links to local files require the exact filename including the .html extension."
-      },
-      {
-        id: 17,
-        type: "radio",
-        topic: "Images",
-        prompt: "This image tag has THREE bugs. Which option fixes all of them?",
-        code: "<image href=\"dog.jpg\" text=\"Cute puppy\">",
-        options: [
-          { text: "<img src=\"dog.jpg\" alt=\"Cute puppy\">", isCode: true, correct: true },
-          { text: "<pic src=\"dog.jpg\" alt=\"Cute puppy\">", isCode: true, correct: false },
-          { text: "<img href=\"dog.jpg\" title=\"Cute puppy\"></img>", isCode: true, correct: false },
-          { text: "<image src=\"dog.jpg\" alt=\"Cute puppy\">", isCode: true, correct: false }
-        ],
-        explanation: "Use the self-closing <img> tag, src for the image file path, and alt for fallback text."
-      },
-      {
-        id: 18,
-        type: "input",
-        topic: "Images",
-        prompt: "Enter the missing attribute name that provides fallback text if the image fails to load:",
-        prefix: "<img src=\"sunset.jpg\" ",
-        suffix: "=\"Orange sunset\">",
-        placeholder: "attr",
-        accepted: ["alt"],
-        displayAnswer: "alt",
-        explanation: "The alt attribute supplies descriptive alternative text for broken images and screen readers."
-      },
-      {
-        id: 19,
-        type: "sequence",
-        topic: "Images",
-        prompt: "Select the tokens in order to display cat.png with fallback description 'Cat':",
-        tokens: ["alt=\"Cat\">", "<img", "src=\"cat.png\""],
-        correctOrder: ["<img", "src=\"cat.png\"", "alt=\"Cat\">"],
-        explanation: "An <img> tag opens with <img followed by src and alt attributes and closes with >."
-      },
-      {
-        id: 20,
-        type: "radio",
-        topic: "Links + Images",
-        prompt: "Make clicking your site logo (logo.png) navigate back to index.html. How do you combine <a> and <img>?",
-        options: [
-          { text: "<a href=\"index.html\"><img src=\"logo.png\" alt=\"Home\"></a>", isCode: true, correct: true },
-          { text: "<img src=\"logo.png\" href=\"index.html\" alt=\"Home\">", isCode: true, correct: false },
-          { text: "<a src=\"logo.png\" href=\"index.html\">Home</a>", isCode: true, correct: false },
-          { text: "<img src=\"logo.png\"><a href=\"index.html\"></a></img>", isCode: true, correct: false }
-        ],
-        explanation: "Wrap the <img> element inside <a href=\"index.html\">...</a> so clicking the image triggers the link."
+    <div class="ms-box" id="ms_21b">
+      <strong>SQA Marking Instructions (3 marks — 1 mark each):</strong><br>
+      1. <code>picture-1.jpg</code> &rarr; <strong>File format of the media</strong><br>
+      2. Image placed below intro paragraph and above list &rarr; <strong>Relative vertical positioning of media</strong><br>
+      3. Internal link to page 1 &amp; External link &rarr; <strong>Navigational links</strong>
+    </div>
+
+    <div class="q-row indent-1" style="margin-top:18px;">
+      <div class="sub-num">(c)</div>
+      <div class="q-body">State <strong>two</strong> other details that should be illustrated on a wireframe when designing multiple pages of a website.</div>
+      <div class="marks-col">2</div>
+    </div>
+    <div class="indent-2">
+      <div style="font-size:14.5px; margin-bottom:4px;">Detail 1</div>
+      <input type="text" class="sqa-line" id="q21c_1">
+      <div style="font-size:14.5px; margin-bottom:4px;">Detail 2</div>
+      <input type="text" class="sqa-line" id="q21c_2">
+    </div>
+    <div class="ms-box" id="ms_21c">
+      <strong>SQA Marking Instructions (2 marks — 1 mark each):</strong><br>
+      &bull; Consistency across multiple pages (e.g. matching layout/position of heading, navigation, or logo)<br>
+      &bull; Other media formats (e.g. text, video, audio)<br>
+      <div class="mark-selector">
+        Marks awarded:
+        <select id="s_21c" onchange="updateScore()">
+          <option value="0">0</option>
+          <option value="1">1</option>
+          <option value="2">2</option>
+        </select> / 2
+      </div>
+    </div>
+  </div>
+
+  <div class="btn-bar">
+    <button class="btn btn-reset" onclick="resetExam()">Reset</button>
+    <button class="btn" onclick="submitExam()">Submit &amp; Show SQA Marking Instructions</button>
+  </div>
+</div>
+
+<script>
+  let secondsLeft = 15 * 60;
+  let timerId = null;
+  let isSubmitted = false;
+
+  function runTimer() {
+    timerId = setInterval(() => {
+      if (secondsLeft <= 0) {
+        clearInterval(timerId);
+        if (!isSubmitted) submitExam();
+        return;
       }
-    ];
+      secondsLeft--;
+      const m = Math.floor(secondsLeft / 60);
+      const s = secondsLeft % 60;
+      const el = document.getElementById('timerDisplay');
+      el.textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      if (secondsLeft <= 120) el.classList.add('low');
+    }, 1000);
+  }
 
-    let formState = {};
+  function prefillMarks() {
+    const check = (val, keys) => keys.some(k => val.toLowerCase().includes(k));
 
-    function escapeHTML(str) {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
+    const a1 = document.getElementById('q19a_1').value;
+    const a2 = document.getElementById('q19a_2').value;
+    const k19a = ['picture', 'video', 'opening', 'time', 'prebook', 'book', 'animal', 'ticket', 'price', 'shop', 'product'];
+    let m19a = 0;
+    if (check(a1, k19a)) m19a++;
+    if (check(a2, k19a) && a2.trim() !== a1.trim()) m19a++;
+    document.getElementById('s_19a').value = m19a;
 
-    function shuffle(arr) {
-      const copy = [...arr];
-      for (let i = copy.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [copy[i], copy[j]] = [copy[j], copy[i]];
-      }
-      return copy;
-    }
+    const b1 = document.getElementById('q19b_1').value;
+    document.getElementById('s_19b').value = check(b1, ['listen', 'audio', 'phrase', 'clip', 'link', 'naples', 'navigate', 'back', 'home']) ? 1 : 0;
 
-    function buildNoteHTML(item, isCorrect) {
-      let html = `<strong>${isCorrect ? "[LOCKED // PASS]" : "[LOCKED // FAIL]"}</strong> ${escapeHTML(item.explanation)}`;
-      if (item.previewHTML) {
-        html += `
-          <div class="rendered-strip">
-            <span class="rendered-label">Rendered Output</span>
-            ${item.previewHTML}
-          </div>
-        `;
-      }
-      return html;
-    }
+    const c1 = document.getElementById('q19c_1').value;
+    document.getElementById('s_19c').value = check(c1, ['picture', 'sound', 'listen', 'audio', 'link', 'page', 'fox']) ? 1 : 0;
 
-    function updateTelemetry() {
-      const records = Object.values(formState);
-      const lockedCount = records.filter((r) => r.locked).length;
-      const passCount = records.filter((r) => r.locked && r.isCorrect).length;
-      const pct = Math.round((passCount / questions.length) * 100);
-      const progressPct = Math.round((lockedCount / questions.length) * 100);
+    const d1 = document.getElementById('q20a_1').value;
+    const d2 = document.getElementById('q20a_2').value;
+    const k20a = ['search', 'basket', 'check out', 'checkout', 'order', 'wishlist', 'review', 'sale', 'contact', 'help'];
+    let m20a = 0;
+    if (check(d1, k20a)) m20a++;
+    if (check(d2, k20a) && d2.trim() !== d1.trim()) m20a++;
+    document.getElementById('s_20a').value = m20a;
 
-      document.getElementById("statLocked").textContent = `${lockedCount}/20`;
-      document.getElementById("statScore").textContent = `${passCount}/20`;
-      document.getElementById("progressFill").style.width = `${progressPct}%`;
-      document.getElementById("receiptScore").textContent = `${passCount} / 20 (${pct}%)`;
+    const e1 = document.getElementById('q20b_1').value;
+    const e2 = document.getElementById('q20b_2').value;
+    const k20b = ['user', 'product', 'sign up', 'sign in', 'login', 'search', 'order', 'table'];
+    let m20b = 0;
+    if (check(e1, k20b)) m20b++;
+    if (check(e2, k20b) && e2.trim() !== e1.trim()) m20b++;
+    document.getElementById('s_20b').value = m20b;
 
-      const heading = document.getElementById("receiptHeading");
-      const sub = document.getElementById("receiptSub");
-      const jumpContainer = document.getElementById("jumpContainer");
+    const f1 = document.getElementById('q21a_1').value + ' ' + document.getElementById('q21a_2').value;
+    let m21a = 0;
+    if (check(f1, ['two-way', 'both', 'back', 'internal'])) m21a++;
+    if (check(f1, ['one-way', 'external', 'single'])) m21a++;
+    document.getElementById('s_21a').value = m21a;
 
-      if (lockedCount === questions.length) {
-        let grade = "TIER: ROOKIE";
-        if (pct >= 90) grade = "TIER: ARCHITECT [S]";
-        else if (pct >= 75) grade = "TIER: BUILDER [A]";
-        else if (pct >= 50) grade = "TIER: APPRENTICE [B]";
+    const g1 = document.getElementById('q21c_1').value + ' ' + document.getElementById('q21c_2').value;
+    let m21c = 0;
+    if (check(g1, ['consisten'])) m21c++;
+    if (check(g1, ['text', 'video', 'audio', 'format', 'media'])) m21c++;
+    document.getElementById('s_21c').value = m21c;
+  }
 
-        heading.textContent = `FORM COMPLETE // ${grade}`;
-        sub.textContent = `All 20 fields are permanently locked (${passCount}/20 passed). Click RESET FORM in the top bar for a fresh shuffled attempt.`;
+  function updateScore() {
+    let auto = 0;
+    if (document.getElementById('wf_m1').value === 'fmt') auto++;
+    if (document.getElementById('wf_m2').value === 'pos') auto++;
+    if (document.getElementById('wf_m3').value === 'nav') auto++;
 
-        const firstMiss = questions.find((q) => formState[q.id] && !formState[q.id].isCorrect);
-        if (firstMiss) {
-          jumpContainer.innerHTML = `<button type="button" class="jump-btn" onclick="document.getElementById('field-${firstMiss.id}').scrollIntoView({behavior:'smooth', block:'center'})">JUMP TO FIRST MISSED FIELD [${String(firstMiss.id).padStart(2, '0')}]</button>`;
-        } else {
-          jumpContainer.innerHTML = "";
-        }
-      } else {
-        heading.textContent = `STATUS: ${lockedCount} OF 20 FIELDS LOCKED`;
-        sub.textContent = `${20 - lockedCount} field(s) remaining. Each answer locks permanently upon submission.`;
-        jumpContainer.innerHTML = "";
-      }
-    }
+    const manual =
+      parseInt(document.getElementById('s_19a').value, 10) +
+      parseInt(document.getElementById('s_19b').value, 10) +
+      parseInt(document.getElementById('s_19c').value, 10) +
+      parseInt(document.getElementById('s_20a').value, 10) +
+      parseInt(document.getElementById('s_20b').value, 10) +
+      parseInt(document.getElementById('s_21a').value, 10) +
+      parseInt(document.getElementById('s_21c').value, 10);
 
-    function sealField(id, isCorrect, item) {
-      const fieldEl = document.getElementById(`field-${id}`);
-      const statusEl = document.getElementById(`status-${id}`);
-      const noteEl = document.getElementById(`note-${id}`);
+    const total = auto + manual;
+    const pct = Math.round((total / 15) * 100);
+    document.getElementById('totalScoreDisplay').textContent = `Score: ${total} / 15 Marks (${pct}%)`;
+  }
 
-      fieldEl.classList.add(isCorrect ? "locked-pass" : "locked-fail");
-      statusEl.textContent = isCorrect ? "[ LOCKED // PASS ]" : "[ LOCKED // FAIL ]";
-      statusEl.className = `field-status ${isCorrect ? "status-pass" : "status-fail"}`;
+  function submitExam() {
+    isSubmitted = true;
+    clearInterval(timerId);
+    prefillMarks();
+    document.querySelectorAll('.ms-box').forEach(el => el.style.display = 'block');
+    updateScore();
+    const panel = document.getElementById('resultPanel');
+    panel.style.display = 'block';
+    panel.scrollIntoView({ behavior: 'smooth' });
+  }
 
-      noteEl.className = `field-note show ${isCorrect ? "note-pass" : "note-fail"}`;
-      noteEl.innerHTML = buildNoteHTML(item, isCorrect);
-      updateTelemetry();
-    }
+  function resetExam() {
+    clearInterval(timerId);
+    secondsLeft = 15 * 60;
+    isSubmitted = false;
+    const timerEl = document.getElementById('timerDisplay');
+    timerEl.textContent = '15:00';
+    timerEl.classList.remove('low');
+    document.querySelectorAll('input[type="text"]').forEach(i => i.value = '');
+    document.querySelectorAll('select').forEach(s => s.selectedIndex = 0);
+    document.querySelectorAll('.ms-box').forEach(m => m.style.display = 'none');
+    document.getElementById('resultPanel').style.display = 'none';
+    runTimer();
+  }
 
-    function renderForm() {
-      const container = document.getElementById("formFieldsContainer");
-      container.innerHTML = "";
-      formState = {};
-
-      questions.forEach((item) => {
-        const numStr = `[${String(item.id).padStart(2, "0")}]`;
-        formState[item.id] = {
-          locked: false,
-          isCorrect: false,
-          selectedTokens: []
-        };
-
-        const section = document.createElement("section");
-        section.className = "form-field";
-        section.id = `field-${item.id}`;
-
-        let controlHTML = "";
-
-        if (item.type === "radio") {
-          const keys = ["A", "B", "C", "D"];
-          const shuffledOpts = shuffle(item.options);
-          formState[item.id].shuffledOpts = shuffledOpts;
-
-          controlHTML = `
-            ${item.code ? `<pre class="code-block">${escapeHTML(item.code)}</pre>` : ""}
-            <div class="radio-group" id="group-${item.id}">
-              ${shuffledOpts
-                .map(
-                  (opt, idx) => `
-                  <button type="button" class="radio-option" data-idx="${idx}">
-                    <span class="radio-box">[${keys[idx]}]</span>
-                    <span class="${opt.isCode ? "option-code" : ""}">${escapeHTML(opt.text)}</span>
-                  </button>
-                `
-                )
-                .join("")}
-            </div>
-          `;
-        } else if (item.type === "input") {
-          controlHTML = `
-            <div class="input-line">
-              <span>${escapeHTML(item.prefix)}</span>
-              <input type="text" class="minimal-input" id="inp-${item.id}" placeholder="${escapeHTML(item.placeholder)}" autocomplete="off" spellcheck="false" />
-              <span>${escapeHTML(item.suffix)}</span>
-            </div>
-            <div class="control-row">
-              <button type="button" class="lock-submit-btn" id="btn-${item.id}">LOCK ANSWER</button>
-            </div>
-          `;
-        } else if (item.type === "sequence") {
-          const shuffledTokens = shuffle(item.tokens);
-          formState[item.id].shuffledTokens = shuffledTokens;
-
-          controlHTML = `
-            <div class="seq-display" id="seq-${item.id}">
-              <span class="seq-hint">Click tokens below in sequence...</span>
-            </div>
-            <div class="token-row" id="bank-${item.id}">
-              ${shuffledTokens
-                .map(
-                  (tok, idx) => `
-                  <button type="button" class="token-btn" data-tidx="${idx}">${escapeHTML(tok)}</button>
-                `
-                )
-                .join("")}
-            </div>
-            <div class="control-row">
-              <button type="button" class="clear-seq-btn" id="clr-${item.id}">CLEAR</button>
-              <button type="button" class="lock-submit-btn" id="btn-${item.id}" disabled>LOCK SEQUENCE</button>
-            </div>
-          `;
-        }
-
-        section.innerHTML = `
-          <div class="field-header">
-            <div class="field-tags">
-              <span class="field-index">${numStr}</span>
-              <span class="field-topic">${escapeHTML(item.topic)}</span>
-            </div>
-            <span class="field-status" id="status-${item.id}">[ OPEN ]</span>
-          </div>
-          <div class="field-prompt">${escapeHTML(item.prompt)}</div>
-          ${controlHTML}
-          <div class="field-note" id="note-${item.id}"></div>
-        `;
-
-        container.appendChild(section);
-
-        // Bind strict single-lock handlers
-        if (item.type === "radio") {
-          const group = document.getElementById(`group-${item.id}`);
-          const buttons = group.querySelectorAll(".radio-option");
-          buttons.forEach((btn) => {
-            btn.addEventListener("click", () => {
-              if (formState[item.id].locked) return;
-              formState[item.id].locked = true;
-
-              const chosenIdx = Number(btn.dataset.idx);
-              const opts = formState[item.id].shuffledOpts;
-              const isCorrect = Boolean(opts[chosenIdx].correct);
-              formState[item.id].isCorrect = isCorrect;
-
-              buttons.forEach((b, i) => {
-                b.disabled = true;
-                const box = b.querySelector(".radio-box");
-                if (opts[i].correct) {
-                  b.classList.add("opt-pass");
-                  box.textContent = "[✓]";
-                } else if (i === chosenIdx && !isCorrect) {
-                  b.classList.add("opt-fail");
-                  box.textContent = "[×]";
-                } else {
-                  b.classList.add("opt-muted");
-                }
-              });
-
-              sealField(item.id, isCorrect, item);
-            });
-          });
-        } else if (item.type === "input") {
-          const input = document.getElementById(`inp-${item.id}`);
-          const submitBtn = document.getElementById(`btn-${item.id}`);
-
-          const lockInput = () => {
-            if (formState[item.id].locked) return;
-            const raw = input.value.trim();
-            if (!raw) {
-              input.focus();
-              return;
-            }
-
-            formState[item.id].locked = true;
-            const isCorrect = item.accepted.includes(raw.toLowerCase());
-            formState[item.id].isCorrect = isCorrect;
-
-            input.disabled = true;
-            input.readOnly = true;
-            submitBtn.disabled = true;
-            submitBtn.textContent = "LOCKED";
-
-            if (isCorrect) {
-              input.classList.add("inp-pass");
-            } else {
-              input.classList.add("inp-fail");
-              input.style.width = "auto";
-              input.value = `${raw} -> ${item.displayAnswer}`;
-            }
-
-            sealField(item.id, isCorrect, item);
-          };
-
-          submitBtn.addEventListener("click", lockInput);
-          input.addEventListener("keydown", (e) => {
-            if (e.key === "Enter") {
-              e.preventDefault();
-              lockInput();
-            }
-          });
-        } else if (item.type === "sequence") {
-          const seqBox = document.getElementById(`seq-${item.id}`);
-          const bank = document.getElementById(`bank-${item.id}`);
-          const tokenBtns = bank.querySelectorAll(".token-btn");
-          const clearBtn = document.getElementById(`clr-${item.id}`);
-          const submitBtn = document.getElementById(`btn-${item.id}`);
-
-          const updateSeq = () => {
-            const picked = formState[item.id].selectedTokens;
-            if (picked.length === 0) {
-              seqBox.innerHTML = `<span class="seq-hint">Click tokens below in sequence...</span>`;
-              submitBtn.disabled = true;
-            } else {
-              seqBox.innerHTML = picked
-                .map((t) => `<span class="seq-token">${escapeHTML(t)}</span>`)
-                .join("");
-              submitBtn.disabled = picked.length !== item.correctOrder.length;
-            }
-          };
-
-          tokenBtns.forEach((tBtn) => {
-            tBtn.addEventListener("click", () => {
-              if (formState[item.id].locked) return;
-              const idx = Number(tBtn.dataset.tidx);
-              tBtn.disabled = true;
-              formState[item.id].selectedTokens.push(formState[item.id].shuffledTokens[idx]);
-              updateSeq();
-            });
-          });
-
-          clearBtn.addEventListener("click", () => {
-            if (formState[item.id].locked) return;
-            formState[item.id].selectedTokens = [];
-            tokenBtns.forEach((b) => (b.disabled = false));
-            updateSeq();
-          });
-
-          submitBtn.addEventListener("click", () => {
-            if (formState[item.id].locked) return;
-            formState[item.id].locked = true;
-
-            const userSeq = formState[item.id].selectedTokens;
-            const isCorrect = JSON.stringify(userSeq) === JSON.stringify(item.correctOrder);
-            formState[item.id].isCorrect = isCorrect;
-
-            tokenBtns.forEach((b) => (b.disabled = true));
-            clearBtn.disabled = true;
-            submitBtn.disabled = true;
-            submitBtn.textContent = "LOCKED";
-
-            seqBox.style.borderStyle = "solid";
-            seqBox.style.borderColor = isCorrect ? "var(--neon-lime)" : "var(--neon-red)";
-
-            if (!isCorrect) {
-              seqBox.innerHTML = item.correctOrder
-                .map((t) => `<span class="seq-token">${escapeHTML(t)}</span>`)
-                .join("");
-            }
-
-            sealField(item.id, isCorrect, item);
-          });
-        }
-      });
-
-      updateTelemetry();
-    }
-
-    document.getElementById("resetFormBtn").addEventListener("click", () => {
-      renderForm();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    });
-
-    renderForm();
-  </script>
+  runTimer();
+</script>
 </body>
 </html>
