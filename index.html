@@ -51,8 +51,8 @@
     background: #dc2626;
   }
   .question-section {
-    margin-bottom: 34px;
-    padding-bottom: 24px;
+    margin-bottom: 30px;
+    padding-bottom: 22px;
     border-bottom: 1px solid #cbd5e1;
   }
   .q-row {
@@ -65,11 +65,6 @@
     font-weight: bold;
     font-size: 15.5px;
     min-width: 34px;
-  }
-  .sub-num {
-    font-weight: bold;
-    font-size: 15px;
-    min-width: 30px;
   }
   .q-body {
     flex: 1;
@@ -88,21 +83,15 @@
   .indent-1 {
     margin-left: 34px;
   }
-  .indent-2 {
-    margin-left: 64px;
-  }
   .feedback-cards {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-    margin: 14px 0 16px 34px;
-  }
-  .feedback-cards.two-col {
     grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin: 12px 0 14px 34px;
   }
   .card {
     border: 1px solid #000;
-    padding: 12px;
+    padding: 10px 12px;
     font-size: 14px;
     text-align: center;
     background: #fff;
@@ -113,8 +102,8 @@
   }
   .spec-box {
     border: 1px solid #000;
-    padding: 14px 16px;
-    margin: 12px 0 16px 64px;
+    padding: 12px 15px;
+    margin: 10px 0 14px 34px;
     font-size: 14.5px;
     line-height: 1.5;
     background: #fafafa;
@@ -125,7 +114,7 @@
     border-bottom: 1px solid #000;
     padding: 6px 4px;
     font-size: 14.5px;
-    margin-bottom: 14px;
+    margin-bottom: 12px;
     outline: none;
     background: transparent;
   }
@@ -134,53 +123,54 @@
     background: #f8fafc;
   }
   .diagram-box {
-    margin: 14px 0 16px 64px;
+    margin: 12px 0 14px 34px;
     border: 1px solid #cbd5e1;
-    padding: 16px;
+    padding: 14px;
     display: flex;
     justify-content: center;
     background: #fff;
   }
   .wireframe-box {
-    margin: 14px 0 16px 64px;
+    margin: 12px 0 14px 34px;
     border: 2px solid #3b82f6;
-    max-width: 470px;
+    max-width: 450px;
     background: #fff;
   }
   .wf-header {
     background: #3b82f6;
     color: #fff;
-    padding: 5px 10px;
+    padding: 4px 10px;
     text-align: right;
     font-size: 13px;
     font-weight: bold;
     letter-spacing: 2px;
   }
   .wf-content {
-    padding: 16px;
+    padding: 14px;
+  }
+  .wf-nav {
+    border: 1px solid #000;
+    padding: 6px;
+    font-size: 13px;
+    text-align: center;
+    margin-bottom: 10px;
+    background: #f1f5f9;
   }
   .wf-heading {
     text-align: center;
-    font-size: 18px;
+    font-size: 17px;
     font-weight: bold;
-    margin-bottom: 12px;
-  }
-  .wf-text-rect {
-    border: 1px solid #000;
-    padding: 8px 10px;
-    font-size: 13.5px;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
   }
   .wf-media-rect {
     border: 1px solid #000;
-    width: 210px;
-    height: 75px;
+    width: 220px;
+    height: 68px;
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 13.5px;
-    margin-bottom: 12px;
-    position: relative;
+    margin: 0 auto 10px auto;
     background: linear-gradient(to top right, transparent calc(50% - 1px), #000, transparent calc(50% + 1px)),
                 linear-gradient(to bottom right, transparent calc(50% - 1px), #000, transparent calc(50% + 1px));
   }
@@ -188,55 +178,47 @@
     background: #fff;
     padding: 2px 6px;
   }
+  .wf-text-rect {
+    border: 1px solid #000;
+    padding: 8px 10px;
+    font-size: 13.5px;
+    margin-bottom: 10px;
+  }
   .wf-link {
     color: #1d4ed8;
     text-decoration: underline;
     font-size: 13.5px;
     display: block;
-    margin-top: 6px;
-  }
-  .interactive-grid {
-    margin: 14px 0 16px 64px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    max-width: 560px;
-  }
-  .select-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border: 1px solid #cbd5e1;
-    padding: 8px 12px;
-    background: #f8fafc;
-    font-size: 14px;
-  }
-  .select-row select {
-    padding: 5px 8px;
-    font-size: 14px;
-    width: 58%;
+    margin-top: 5px;
   }
   .ms-box {
     display: none;
-    margin: 10px 0 14px 64px;
+    margin: 10px 0 0 34px;
     padding: 12px 15px;
     background: #f0fdf4;
     border-left: 4px solid #16a34a;
     font-size: 14px;
     line-height: 1.5;
   }
-  .ms-box.no-sub {
-    margin-left: 34px;
+  .ms-box.partial {
+    background: #fefce8;
+    border-left-color: #eab308;
   }
-  .mark-selector {
-    margin-top: 8px;
+  .ms-box.wrong {
+    background: #fef2f2;
+    border-left-color: #dc2626;
+  }
+  .badge {
     display: inline-block;
-    background: #fff;
-    border: 1px solid #94a3b8;
-    padding: 4px 8px;
-    font-size: 13px;
     font-weight: bold;
+    padding: 2px 7px;
+    font-size: 12.5px;
+    margin-bottom: 6px;
+    border-radius: 2px;
   }
+  .badge-pass { background: #dcfce7; color: #166534; }
+  .badge-part { background: #fef9c3; color: #854d0e; }
+  .badge-fail { background: #fee2e2; color: #991b1b; }
   .btn-bar {
     display: flex;
     justify-content: space-between;
@@ -261,9 +243,9 @@
     display: none;
     background: #0f172a;
     color: #fff;
-    padding: 16px 22px;
-    margin-bottom: 22px;
-    border-left: 5px solid #22c55e;
+    padding: 18px 22px;
+    margin-bottom: 24px;
+    border-left: 6px solid #22c55e;
   }
   @media print {
     .top-bar, .btn-bar { display: none; }
@@ -276,391 +258,258 @@
 
 <div class="paper">
   <div class="top-bar">
-    <div class="paper-info">SQA National 5 Computing Science &bull; Web Design and Development &bull; 15 Marks</div>
+    <div class="paper-info">SQA National 5 Computing Science &bull; Web Design and Development &bull; Total: 15 Marks</div>
     <div class="timer" id="timerDisplay">15:00</div>
   </div>
 
   <div class="result-panel" id="resultPanel">
-    <div style="font-size:18px; font-weight:bold;" id="totalScoreDisplay">Score: 0 / 15</div>
-    <div style="font-size:13.5px; margin-top:4px; color:#cbd5e1;">Compare your responses against the SQA Marking Instructions shown beneath each part.</div>
+    <div style="font-size:19px; font-weight:bold;" id="totalScoreDisplay">Final Score: 0 / 15 Marks</div>
+    <div style="font-size:14px; margin-top:4px; color:#cbd5e1;" id="gradeDisplay"></div>
   </div>
 
-  <!-- QUESTION 19 -->
+  <!-- Q1 -->
   <div class="question-section">
     <div class="q-row">
-      <div class="q-num">19.</div>
-      <div class="q-body">Visitors to a farm park gave the following feedback.</div>
-      <div class="marks-col">Marks</div>
-    </div>
-
-    <div class="feedback-cards">
-      <div class="card">'My children would have liked to see pictures and videos of the farm before our visit'</div>
-      <div class="card">'It would have been useful to know the opening time before we got there'</div>
-      <div class="card">'It would be better if I could prebook an animal experience as there were no spaces left when I got there'</div>
-    </div>
-    <div class="feedback-cards two-col" style="max-width: 520px; margin-left: auto; margin-right: auto;">
-      <div class="card">'I didn't know the price of tickets before I arrived'</div>
-      <div class="card">'I wish I had known about the farm shop and the products it sells'</div>
-    </div>
-
-    <div class="q-row indent-1">
-      <div class="sub-num">(a)</div>
+      <div class="q-num">1.</div>
       <div class="q-body">
-        The farm park decides to create a website that takes account of this feedback.<br>
-        Use the information above to create <strong>two functional requirements</strong> for the website.
+        Visitors to a Scottish castle heritage site left the following feedback.
+        <div class="feedback-cards" style="margin-left:0;">
+          <div class="card">'I wanted to watch a short video tour of the Great Hall before booking'</div>
+          <div class="card">'It was annoying not knowing the ticket prices before travelling'</div>
+          <div class="card">'I wished I could check if the tearoom was open on Sundays'</div>
+          <div class="card">'It would be great to book guided tour tickets online in advance'</div>
+        </div>
+        Use the feedback above to state <strong>two end-user requirements</strong> for the new website.
       </div>
       <div class="marks-col">2</div>
     </div>
-
-    <div class="indent-2">
-      <div style="font-size:14.5px; margin-bottom:4px;">Functional requirement 1</div>
-      <input type="text" class="sqa-line" id="q19a_1">
-      <div style="font-size:14.5px; margin-bottom:4px;">Functional requirement 2</div>
-      <input type="text" class="sqa-line" id="q19a_2">
+    <div class="indent-1">
+      <div style="font-size:14px;">End-user requirement 1</div>
+      <input type="text" class="sqa-line" id="q1_1" placeholder="Users should be able to...">
+      <div style="font-size:14px;">End-user requirement 2</div>
+      <input type="text" class="sqa-line" id="q1_2" placeholder="Users should be able to...">
     </div>
-
-    <div class="ms-box" id="ms_19a">
-      <strong>SQA Marking Instructions (2 marks — 1 mark per valid functional requirement, max 2):</strong><br>
-      &bull; Display pictures and/or videos of the farm<br>
-      &bull; Display / provide opening times<br>
-      &bull; Allow users to prebook an animal experience (and update/check available spaces)<br>
-      &bull; Display ticket prices<br>
-      &bull; Display information/prices about the farm shop and the products it sells<br>
-      <div class="mark-selector">
-        Marks awarded:
-        <select id="s_19a" onchange="updateScore()">
-          <option value="0">0</option>
-          <option value="1">1</option>
-          <option value="2">2</option>
-        </select> / 2
-      </div>
-    </div>
-
-    <div class="q-row indent-1" style="margin-top:18px;">
-      <div class="sub-num">(b)</div>
-      <div class="q-body">
-        Gone Away Travel would like to improve their website based on user feedback.<br>
-        A sample of the feedback is shown below.
-      </div>
-      <div class="marks-col"></div>
-    </div>
-
-    <div class="spec-box">
-      'It would be fun to listen to clips of useful local phrases for each holiday location.'<br>
-      'I felt really bored while using your website. Booking a holiday should be fun.'<br>
-      'I got stuck on the Naples page!'
-    </div>
-
-    <div class="indent-2">
-      <div class="q-row" style="margin-left:0;">
-        <div class="q-body">Identify <strong>one functional requirement</strong> that should be added to the website based on the feedback above.</div>
-        <div class="marks-col">1</div>
-      </div>
-      <input type="text" class="sqa-line" id="q19b_1">
-    </div>
-
-    <div class="ms-box" id="ms_19b">
-      <strong>SQA Marking Instructions (1 mark):</strong><br>
-      &bull; Play audio clips of local phrases for each holiday location<br>
-      &bull; Add navigation link(s) from the Naples page back to the home page / other pages<br>
-      <div class="mark-selector">
-        Marks awarded:
-        <select id="s_19b" onchange="updateScore()">
-          <option value="0">0</option>
-          <option value="1">1</option>
-        </select> / 1
-      </div>
-    </div>
-
-    <div class="q-row indent-1" style="margin-top:18px;">
-      <div class="sub-num">(c)</div>
-      <div class="q-body">
-        The Vulpes fox charity would like a website to increase public knowledge of foxes.<br>
-        The following content is required.
-      </div>
-      <div class="marks-col"></div>
-    </div>
-
-    <div class="spec-box">
-      The website will have pages about different types of foxes where users can view pictures and listen to the sounds made by each fox. The charity logo needs to be visible at the top of each page.
-    </div>
-
-    <div class="indent-2">
-      <div class="q-row" style="margin-left:0;">
-        <div class="q-body">Identify a <strong>functional requirement</strong> of the above website.</div>
-        <div class="marks-col">1</div>
-      </div>
-      <input type="text" class="sqa-line" id="q19c_1">
-    </div>
-
-    <div class="ms-box" id="ms_19c">
-      <strong>SQA Marking Instructions (1 mark):</strong><br>
-      &bull; Display pictures of different types of foxes<br>
-      &bull; Play audio / sounds made by each fox<br>
-      &bull; Links to pages about different types of foxes<br>
-      <em>(Note: Placing the charity logo at the top of each page is a UI/layout design requirement rather than a functional process.)</em><br>
-      <div class="mark-selector">
-        Marks awarded:
-        <select id="s_19c" onchange="updateScore()">
-          <option value="0">0</option>
-          <option value="1">1</option>
-        </select> / 1
-      </div>
-    </div>
+    <div class="ms-box" id="ms_1"></div>
   </div>
 
-  <!-- QUESTION 20 -->
+  <!-- Q2 -->
   <div class="question-section">
     <div class="q-row">
-      <div class="q-num">20.</div>
+      <div class="q-num">2.</div>
       <div class="q-body">
-        Catwalk Clothes are designing a new website. Customers should be able to search for products, add products to a virtual basket, check out/order items, save a wishlist of products, view and write product reviews, view items on sale, and contact the company.<br><br>
-        The homepage links to different clothing categories and featured products, and users can return to the homepage from any product page. Every page has a search button, login/sign up button, and basket button. The basket page links to checkout, and checkout links back to the basket. The website accesses a database with <strong>User</strong> and <strong>Product</strong> tables.
+        <strong>Cairngorm Ski Centre</strong> is creating a website with a database containing <strong>Pass</strong> and <strong>Customer</strong> tables. Users must be able to view live snow reports, check lift status, buy ski passes online, and log into their account from any page. The homepage links to Lift Status and Buy Passes, and users can return to the homepage from every page.<br><br>
+        Identify <strong>two functional requirements</strong> for the Cairngorm Ski Centre website.
       </div>
-      <div class="marks-col">Marks</div>
-    </div>
-
-    <div class="q-row indent-1">
-      <div class="sub-num">(a)</div>
-      <div class="q-body">State <strong>two end-user requirements</strong> for the Catwalk Clothes website.</div>
       <div class="marks-col">2</div>
     </div>
-    <div class="indent-2">
-      <div style="font-size:14.5px; margin-bottom:4px;">End-user requirement 1</div>
-      <input type="text" class="sqa-line" id="q20a_1">
-      <div style="font-size:14.5px; margin-bottom:4px;">End-user requirement 2</div>
-      <input type="text" class="sqa-line" id="q20a_2">
+    <div class="indent-1">
+      <div style="font-size:14px;">Functional requirement 1</div>
+      <input type="text" class="sqa-line" id="q2_1">
+      <div style="font-size:14px;">Functional requirement 2</div>
+      <input type="text" class="sqa-line" id="q2_2">
     </div>
-    <div class="ms-box" id="ms_20a">
-      <strong>SQA Marking Instructions (2 marks — 1 mark per valid end-user task, max 2):</strong><br>
-      Customers should be able to: search for products; add products to a virtual basket; check out/order; save a wishlist; see product reviews; review a product; view products on sale; contact/get help.<br>
-      <div class="mark-selector">
-        Marks awarded:
-        <select id="s_20a" onchange="updateScore()">
-          <option value="0">0</option>
-          <option value="1">1</option>
-          <option value="2">2</option>
-        </select> / 2
-      </div>
-    </div>
-
-    <div class="q-row indent-1" style="margin-top:16px;">
-      <div class="sub-num">(b)</div>
-      <div class="q-body">Describe <strong>two</strong> database interactions required as part of the functional requirements for the Catwalk Clothes website.</div>
-      <div class="marks-col">2</div>
-    </div>
-    <div class="indent-2">
-      <div style="font-size:14.5px; margin-bottom:4px;">Database interaction 1</div>
-      <input type="text" class="sqa-line" id="q20b_1">
-      <div style="font-size:14.5px; margin-bottom:4px;">Database interaction 2</div>
-      <input type="text" class="sqa-line" id="q20b_2">
-    </div>
-    <div class="ms-box" id="ms_20b">
-      <strong>SQA Marking Instructions (2 marks — 1 mark per valid table + operation):</strong><br>
-      &bull; User table: new user sign up / existing user sign in / record order item<br>
-      &bull; Product table: search products / retrieve product details / update stock when ordering an item<br>
-      <div class="mark-selector">
-        Marks awarded:
-        <select id="s_20b" onchange="updateScore()">
-          <option value="0">0</option>
-          <option value="1">1</option>
-          <option value="2">2</option>
-        </select> / 2
-      </div>
-    </div>
+    <div class="ms-box" id="ms_2"></div>
   </div>
 
-  <!-- QUESTION 21 -->
+  <!-- Q3 -->
   <div class="question-section">
     <div class="q-row">
-      <div class="q-num">21.</div>
+      <div class="q-num">3.</div>
       <div class="q-body">
-        A developer produces a navigational structure diagram and a wireframe during the design stage of a website.
-      </div>
-      <div class="marks-col">Marks</div>
-    </div>
-
-    <div class="q-row indent-1">
-      <div class="sub-num">(a)</div>
-      <div class="q-body">Examine the website navigational structure diagram below.</div>
-      <div class="marks-col"></div>
-    </div>
-
-    <div class="diagram-box">
-      <svg width="520" height="210" viewBox="0 0 520 210">
-        <defs>
-          <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M 0 1 L 10 5 L 0 9 z" fill="#000"/>
-          </marker>
-        </defs>
-        <rect x="195" y="15" width="110" height="55" fill="#fff" stroke="#000" stroke-width="1.5"/>
-        <text x="250" y="38" text-anchor="middle" font-size="14">Home</text>
-        <text x="250" y="56" text-anchor="middle" font-size="14">Page</text>
-
-        <rect x="365" y="15" width="145" height="55" fill="#fff" stroke="#000" stroke-width="1.5"/>
-        <text x="437" y="38" text-anchor="middle" font-size="13.5">Another website</text>
-        <text x="437" y="56" text-anchor="middle" font-size="12.5" font-style="italic">(external link)</text>
-
-        <line x1="305" y1="42" x2="361" y2="42" stroke="#000" stroke-width="2" marker-end="url(#arr)"/>
-
-        <rect x="20" y="135" width="95" height="55" fill="#fff" stroke="#000" stroke-width="1.5"/>
-        <text x="67" y="158" text-anchor="middle" font-size="14">Page</text>
-        <text x="67" y="176" text-anchor="middle" font-size="14">1</text>
-
-        <rect x="145" y="135" width="95" height="55" fill="#fff" stroke="#000" stroke-width="1.5"/>
-        <text x="192" y="158" text-anchor="middle" font-size="14">Page</text>
-        <text x="192" y="176" text-anchor="middle" font-size="14">2</text>
-
-        <rect x="270" y="135" width="95" height="55" fill="#fff" stroke="#000" stroke-width="1.5"/>
-        <text x="317" y="158" text-anchor="middle" font-size="14">Page</text>
-        <text x="317" y="176" text-anchor="middle" font-size="14">3</text>
-
-        <rect x="395" y="135" width="95" height="55" fill="#fff" stroke="#000" stroke-width="1.5"/>
-        <text x="442" y="158" text-anchor="middle" font-size="14">Page</text>
-        <text x="442" y="176" text-anchor="middle" font-size="14">4</text>
-
-        <line x1="205" y1="70" x2="75" y2="132" stroke="#000" stroke-width="2" marker-start="url(#arr)" marker-end="url(#arr)"/>
-        <line x1="230" y1="70" x2="195" y2="132" stroke="#000" stroke-width="2" marker-start="url(#arr)" marker-end="url(#arr)"/>
-        <line x1="270" y1="70" x2="315" y2="132" stroke="#000" stroke-width="2" marker-start="url(#arr)" marker-end="url(#arr)"/>
-        <line x1="295" y1="70" x2="435" y2="132" stroke="#000" stroke-width="2" marker-start="url(#arr)" marker-end="url(#arr)"/>
-      </svg>
-    </div>
-
-    <div class="indent-2">
-      <div class="q-row" style="margin-left:0;">
-        <div class="q-body">Explain what the arrows between <strong>Home Page</strong> and <strong>Page 1</strong> indicate compared to the arrow between <strong>Home Page</strong> and <strong>Another website</strong>.</div>
-        <div class="marks-col">2</div>
-      </div>
-      <input type="text" class="sqa-line" id="q21a_1">
-      <input type="text" class="sqa-line" id="q21a_2">
-    </div>
-
-    <div class="ms-box" id="ms_21a">
-      <strong>SQA Marking Instructions (2 marks):</strong><br>
-      &bull; The double-headed arrow between Home Page and Page 1 indicates a two-way internal link (users can navigate from Home Page to Page 1 and back to Home Page). (1 mark)<br>
-      &bull; The single-headed arrow to Another website indicates a one-way external link (users can navigate to the external site, which does not link back). (1 mark)<br>
-      <div class="mark-selector">
-        Marks awarded:
-        <select id="s_21a" onchange="updateScore()">
-          <option value="0">0</option>
-          <option value="1">1</option>
-          <option value="2">2</option>
-        </select> / 2
-      </div>
-    </div>
-
-    <div class="q-row indent-1" style="margin-top:18px;">
-      <div class="sub-num">(b)</div>
-      <div class="q-body">Examine the wireframe design for the Home Page shown below.</div>
-      <div class="marks-col"></div>
-    </div>
-
-    <div class="wireframe-box">
-      <div class="wf-header">&minus; &square; &times;</div>
-      <div class="wf-content">
-        <div class="wf-heading">Page Heading</div>
-        <div class="wf-text-rect">Intro paragraph text</div>
-        <div class="wf-media-rect"><span class="wf-media-label">picture-1.jpg</span></div>
-        <div style="font-size:13.5px; margin-bottom:10px;">
-          List options:<br>
-          &bull; item 1<br>
-          &bull; Item 2<br>
-          &bull; Item 3
+        <strong>Glenfinnan Kayak Hire</strong> received the following customer feedback about their current website.
+        <div class="spec-box" style="margin-left:0;">
+          'It would be helpful to listen to safety instructions in different languages.'<br>
+          'I got trapped on the Safety Gear page because there was no way back!'<br>
+          'The background colour is too bright.'
         </div>
-        <a class="wf-link">Internal link to page 1</a>
-        <a class="wf-link">External link to www.interesting-page.com</a>
+        Identify <strong>one functional requirement</strong> that should be added to the website based on the feedback above.
       </div>
+      <div class="marks-col">1</div>
     </div>
+    <div class="indent-1">
+      <input type="text" class="sqa-line" id="q3_1">
+    </div>
+    <div class="ms-box" id="ms_3"></div>
+  </div>
 
-    <div class="indent-2">
-      <div class="q-row" style="margin-left:0;">
-        <div class="q-body">Match each feature shown in the wireframe above to the design element it demonstrates.</div>
-        <div class="marks-col">3</div>
+  <!-- Q4 -->
+  <div class="question-section">
+    <div class="q-row">
+      <div class="q-num">4.</div>
+      <div class="q-body">
+        A local pet rescue charity wants a new website. Read the client brief below.
+        <div class="spec-box" style="margin-left:0;">
+          The website will have separate pages for Dogs, Cats, and Rabbits where visitors can view photos and watch video clips of animals waiting for adoption. The charity's banner logo must appear at the top of every page, and an adoption enquiry form will save applicant details into an Applicant database table.
+        </div>
+        Identify <strong>one functional requirement</strong> from the brief above.
       </div>
+      <div class="marks-col">1</div>
+    </div>
+    <div class="indent-1">
+      <input type="text" class="sqa-line" id="q4_1">
+    </div>
+    <div class="ms-box" id="ms_4"></div>
+  </div>
 
-      <div class="interactive-grid" style="margin-left:0;">
-        <div class="select-row">
-          <span><strong>1.</strong> <code>picture-1.jpg</code></span>
-          <select id="wf_m1">
-            <option value="">-- Select --</option>
-            <option value="fmt">File format of the media</option>
-            <option value="nav">Navigational links</option>
-            <option value="pos">Relative vertical positioning of media</option>
-            <option value="con">Consistency across multiple pages</option>
-          </select>
-        </div>
-        <div class="select-row">
-          <span><strong>2.</strong> Image placed below intro paragraph and above list</span>
-          <select id="wf_m2">
-            <option value="">-- Select --</option>
-            <option value="fmt">File format of the media</option>
-            <option value="nav">Navigational links</option>
-            <option value="pos">Relative vertical positioning of media</option>
-            <option value="con">Consistency across multiple pages</option>
-          </select>
-        </div>
-        <div class="select-row">
-          <span><strong>3.</strong> Internal link to page 1 &amp; External link</span>
-          <select id="wf_m3">
-            <option value="">-- Select --</option>
-            <option value="fmt">File format of the media</option>
-            <option value="nav">Navigational links</option>
-            <option value="pos">Relative vertical positioning of media</option>
-            <option value="con">Consistency across multiple pages</option>
-          </select>
-        </div>
+  <!-- Q5 -->
+  <div class="question-section">
+    <div class="q-row">
+      <div class="q-num">5.</div>
+      <div class="q-body">
+        <strong>Highland Books</strong> is designing an online store with <strong>Book</strong> and <strong>Member</strong> database tables. Members can search for books by author, add books to a basket, place an order, or save books to a wishlist.<br><br>
+        State <strong>two</strong> database interactions required for this website, identifying the table and the action performed.
       </div>
-    </div>
-
-    <div class="ms-box" id="ms_21b">
-      <strong>SQA Marking Instructions (3 marks — 1 mark each):</strong><br>
-      1. <code>picture-1.jpg</code> &rarr; <strong>File format of the media</strong><br>
-      2. Image placed below intro paragraph and above list &rarr; <strong>Relative vertical positioning of media</strong><br>
-      3. Internal link to page 1 &amp; External link &rarr; <strong>Navigational links</strong>
-    </div>
-
-    <div class="q-row indent-1" style="margin-top:18px;">
-      <div class="sub-num">(c)</div>
-      <div class="q-body">State <strong>two</strong> other details that should be illustrated on a wireframe when designing multiple pages of a website.</div>
       <div class="marks-col">2</div>
     </div>
-    <div class="indent-2">
-      <div style="font-size:14.5px; margin-bottom:4px;">Detail 1</div>
-      <input type="text" class="sqa-line" id="q21c_1">
-      <div style="font-size:14.5px; margin-bottom:4px;">Detail 2</div>
-      <input type="text" class="sqa-line" id="q21c_2">
+    <div class="indent-1">
+      <div style="font-size:14px;">Database interaction 1</div>
+      <input type="text" class="sqa-line" id="q5_1">
+      <div style="font-size:14px;">Database interaction 2</div>
+      <input type="text" class="sqa-line" id="q5_2">
     </div>
-    <div class="ms-box" id="ms_21c">
-      <strong>SQA Marking Instructions (2 marks — 1 mark each):</strong><br>
-      &bull; Consistency across multiple pages (e.g. matching layout/position of heading, navigation, or logo)<br>
-      &bull; Other media formats (e.g. text, video, audio)<br>
-      <div class="mark-selector">
-        Marks awarded:
-        <select id="s_21c" onchange="updateScore()">
-          <option value="0">0</option>
-          <option value="1">1</option>
-          <option value="2">2</option>
-        </select> / 2
+    <div class="ms-box" id="ms_5"></div>
+  </div>
+
+  <!-- Q6 -->
+  <div class="question-section">
+    <div class="q-row">
+      <div class="q-num">6.</div>
+      <div class="q-body">
+        Examine the website navigational structure diagram below.
+        <div class="diagram-box" style="margin-left:0;">
+          <svg width="500" height="200" viewBox="0 0 500 200">
+            <defs>
+              <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#000"/>
+              </marker>
+            </defs>
+            <rect x="190" y="15" width="110" height="50" fill="#fff" stroke="#000" stroke-width="1.5"/>
+            <text x="245" y="45" text-anchor="middle" font-size="14">Home Page</text>
+
+            <rect x="355" y="15" width="135" height="50" fill="#fff" stroke="#000" stroke-width="1.5"/>
+            <text x="422" y="36" text-anchor="middle" font-size="13">Sponsor Site</text>
+            <text x="422" y="53" text-anchor="middle" font-size="12" font-style="italic">(external link)</text>
+
+            <line x1="300" y1="40" x2="351" y2="40" stroke="#000" stroke-width="2" marker-end="url(#arr2)"/>
+
+            <rect x="30" y="130" width="105" height="50" fill="#fff" stroke="#000" stroke-width="1.5"/>
+            <text x="82" y="160" text-anchor="middle" font-size="14">Events</text>
+
+            <rect x="190" y="130" width="110" height="50" fill="#fff" stroke="#000" stroke-width="1.5"/>
+            <text x="245" y="160" text-anchor="middle" font-size="14">Gallery</text>
+
+            <rect x="355" y="130" width="105" height="50" fill="#fff" stroke="#000" stroke-width="1.5"/>
+            <text x="407" y="160" text-anchor="middle" font-size="14">Contact</text>
+
+            <line x1="205" y1="65" x2="90" y2="127" stroke="#000" stroke-width="2" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+            <line x1="245" y1="65" x2="245" y2="127" stroke="#000" stroke-width="2" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+            <line x1="285" y1="65" x2="400" y2="127" stroke="#000" stroke-width="2" marker-end="url(#arrow)"/>
+          </svg>
+        </div>
+        Explain what the arrows show about navigation between <strong>Home Page</strong> and <strong>Contact</strong> compared to <strong>Home Page</strong> and <strong>Events</strong>.
       </div>
+      <div class="marks-col">2</div>
     </div>
+    <div class="indent-1">
+      <input type="text" class="sqa-line" id="q6_1">
+      <input type="text" class="sqa-line" id="q6_2">
+    </div>
+    <div class="ms-box" id="ms_6"></div>
+  </div>
+
+  <!-- Q7 -->
+  <div class="question-section">
+    <div class="q-row">
+      <div class="q-num">7.</div>
+      <div class="q-body">
+        A developer draws a navigational structure diagram for a new website containing a Home page, three internal product pages, and a link to an external courier tracking website.<br><br>
+        State <strong>two</strong> essential features that must be included when drawing a website structure diagram.
+      </div>
+      <div class="marks-col">2</div>
+    </div>
+    <div class="indent-1">
+      <div style="font-size:14px;">Feature 1</div>
+      <input type="text" class="sqa-line" id="q7_1">
+      <div style="font-size:14px;">Feature 2</div>
+      <input type="text" class="sqa-line" id="q7_2">
+    </div>
+    <div class="ms-box" id="ms_7"></div>
+  </div>
+
+  <!-- Q8 -->
+  <div class="question-section">
+    <div class="q-row">
+      <div class="q-num">8.</div>
+      <div class="q-body">
+        Examine the wireframe design for a webpage shown below.
+        <div class="wireframe-box" style="margin-left:0;">
+          <div class="wf-header">&minus; &square; &times;</div>
+          <div class="wf-content">
+            <div class="wf-nav">Home | News | Fixtures | Shop</div>
+            <div class="wf-heading">Match Report</div>
+            <div class="wf-media-rect"><span class="wf-media-label">highlights.mp4</span></div>
+            <div class="wf-text-rect">Match summary paragraph text</div>
+            <a class="wf-link">Internal link to Fixtures</a>
+            <a class="wf-link">External link to www.scottishfa.co.uk</a>
+          </div>
+        </div>
+        Identify <strong>one</strong> media format shown in this wireframe and state its <strong>relative vertical position</strong> on the page.
+      </div>
+      <div class="marks-col">1</div>
+    </div>
+    <div class="indent-1">
+      <input type="text" class="sqa-line" id="q8_1">
+    </div>
+    <div class="ms-box" id="ms_8"></div>
+  </div>
+
+  <!-- Q9 -->
+  <div class="question-section">
+    <div class="q-row">
+      <div class="q-num">9.</div>
+      <div class="q-body">
+        Other than navigational links, relative vertical positioning of media, and file formats of media, state <strong>one</strong> other design detail that a wireframe should demonstrate across a multi-page website.
+      </div>
+      <div class="marks-col">1</div>
+    </div>
+    <div class="indent-1">
+      <input type="text" class="sqa-line" id="q9_1">
+    </div>
+    <div class="ms-box" id="ms_9"></div>
+  </div>
+
+  <!-- Q10 -->
+  <div class="question-section" style="border-bottom:none;">
+    <div class="q-row">
+      <div class="q-num">10.</div>
+      <div class="q-body">
+        A student states: <em>"Creating a virtual shopping basket is an end-user requirement, whereas searching the Product table when a user clicks Search is a functional requirement."</em><br><br>
+        Explain why the student is <strong>correct</strong> by defining both terms.
+      </div>
+      <div class="marks-col">1</div>
+    </div>
+    <div class="indent-1">
+      <input type="text" class="sqa-line" id="q10_1">
+    </div>
+    <div class="ms-box" id="ms_10"></div>
   </div>
 
   <div class="btn-bar">
-    <button class="btn btn-reset" onclick="resetExam()">Reset</button>
-    <button class="btn" onclick="submitExam()">Submit &amp; Show SQA Marking Instructions</button>
+    <button class="btn btn-reset" onclick="resetQuiz()">Reset</button>
+    <button class="btn" onclick="submitQuiz()">Submit &amp; Calculate Marks</button>
   </div>
 </div>
 
 <script>
   let secondsLeft = 15 * 60;
   let timerId = null;
-  let isSubmitted = false;
+  let submitted = false;
 
   function runTimer() {
     timerId = setInterval(() => {
       if (secondsLeft <= 0) {
         clearInterval(timerId);
-        if (!isSubmitted) submitExam();
+        if (!submitted) submitQuiz();
         return;
       }
       secondsLeft--;
@@ -672,92 +521,212 @@
     }, 1000);
   }
 
-  function prefillMarks() {
-    const check = (val, keys) => keys.some(k => val.toLowerCase().includes(k));
-
-    const a1 = document.getElementById('q19a_1').value;
-    const a2 = document.getElementById('q19a_2').value;
-    const k19a = ['picture', 'video', 'opening', 'time', 'prebook', 'book', 'animal', 'ticket', 'price', 'shop', 'product'];
-    let m19a = 0;
-    if (check(a1, k19a)) m19a++;
-    if (check(a2, k19a) && a2.trim() !== a1.trim()) m19a++;
-    document.getElementById('s_19a').value = m19a;
-
-    const b1 = document.getElementById('q19b_1').value;
-    document.getElementById('s_19b').value = check(b1, ['listen', 'audio', 'phrase', 'clip', 'link', 'naples', 'navigate', 'back', 'home']) ? 1 : 0;
-
-    const c1 = document.getElementById('q19c_1').value;
-    document.getElementById('s_19c').value = check(c1, ['picture', 'sound', 'listen', 'audio', 'link', 'page', 'fox']) ? 1 : 0;
-
-    const d1 = document.getElementById('q20a_1').value;
-    const d2 = document.getElementById('q20a_2').value;
-    const k20a = ['search', 'basket', 'check out', 'checkout', 'order', 'wishlist', 'review', 'sale', 'contact', 'help'];
-    let m20a = 0;
-    if (check(d1, k20a)) m20a++;
-    if (check(d2, k20a) && d2.trim() !== d1.trim()) m20a++;
-    document.getElementById('s_20a').value = m20a;
-
-    const e1 = document.getElementById('q20b_1').value;
-    const e2 = document.getElementById('q20b_2').value;
-    const k20b = ['user', 'product', 'sign up', 'sign in', 'login', 'search', 'order', 'table'];
-    let m20b = 0;
-    if (check(e1, k20b)) m20b++;
-    if (check(e2, k20b) && e2.trim() !== e1.trim()) m20b++;
-    document.getElementById('s_20b').value = m20b;
-
-    const f1 = document.getElementById('q21a_1').value + ' ' + document.getElementById('q21a_2').value;
-    let m21a = 0;
-    if (check(f1, ['two-way', 'both', 'back', 'internal'])) m21a++;
-    if (check(f1, ['one-way', 'external', 'single'])) m21a++;
-    document.getElementById('s_21a').value = m21a;
-
-    const g1 = document.getElementById('q21c_1').value + ' ' + document.getElementById('q21c_2').value;
-    let m21c = 0;
-    if (check(g1, ['consisten'])) m21c++;
-    if (check(g1, ['text', 'video', 'audio', 'format', 'media'])) m21c++;
-    document.getElementById('s_21c').value = m21c;
+  // Evaluates a response against multiple accepted SQA answer clusters (each cluster = array of keyword groups where every group in that cluster must match)
+  function matchClusters(text, clusters) {
+    const clean = text.toLowerCase().trim();
+    if (!clean) return -1;
+    for (let i = 0; i < clusters.length; i++) {
+      const groupList = clusters[i];
+      const allGroupsMatch = groupList.every(synonyms =>
+        synonyms.some(word => clean.includes(word))
+      );
+      if (allGroupsMatch) return i;
+    }
+    return -1;
   }
 
-  function updateScore() {
-    let auto = 0;
-    if (document.getElementById('wf_m1').value === 'fmt') auto++;
-    if (document.getElementById('wf_m2').value === 'pos') auto++;
-    if (document.getElementById('wf_m3').value === 'nav') auto++;
-
-    const manual =
-      parseInt(document.getElementById('s_19a').value, 10) +
-      parseInt(document.getElementById('s_19b').value, 10) +
-      parseInt(document.getElementById('s_19c').value, 10) +
-      parseInt(document.getElementById('s_20a').value, 10) +
-      parseInt(document.getElementById('s_20b').value, 10) +
-      parseInt(document.getElementById('s_21a').value, 10) +
-      parseInt(document.getElementById('s_21c').value, 10);
-
-    const total = auto + manual;
-    const pct = Math.round((total / 15) * 100);
-    document.getElementById('totalScoreDisplay').textContent = `Score: ${total} / 15 Marks (${pct}%)`;
+  function renderFeedback(id, earned, max, sampleAnswers) {
+    const box = document.getElementById(id);
+    box.className = 'ms-box';
+    let badgeClass = 'badge-fail';
+    if (earned === max) {
+      badgeClass = 'badge-pass';
+    } else if (earned > 0) {
+      box.classList.add('partial');
+      badgeClass = 'badge-part';
+    } else {
+      box.classList.add('wrong');
+    }
+    box.innerHTML = `
+      <span class="badge ${badgeClass}">Marks Awarded: ${earned} / ${max}</span><br>
+      <strong>SQA Accepted Answers (any valid equivalent accepted):</strong><br>
+      ${sampleAnswers.map(a => `&bull; ${a}`).join('<br>')}
+    `;
+    box.style.display = 'block';
   }
 
-  function submitExam() {
-    isSubmitted = true;
+  function submitQuiz() {
+    submitted = true;
     clearInterval(timerId);
-    prefillMarks();
-    document.querySelectorAll('.ms-box').forEach(el => el.style.display = 'block');
-    updateScore();
+    let totalMarks = 0;
+
+    // Q1 (2 marks - 2 distinct end-user requirements)
+    const q1Clusters = [
+      [['watch', 'view', 'see'], ['video', 'tour', 'great hall']],
+      [['check', 'view', 'see', 'know', 'find'], ['price', 'ticket', 'cost']],
+      [['check', 'view', 'see', 'know'], ['tearoom', 'sunday', 'open', 'opening', 'hour', 'time']],
+      [['book', 'prebook', 'buy', 'purchase', 'order'], ['guided', 'tour', 'ticket', 'online', 'advance']]
+    ];
+    const c1_1 = matchClusters(document.getElementById('q1_1').value, q1Clusters);
+    const c1_2 = matchClusters(document.getElementById('q1_2').value, q1Clusters);
+    let m1 = 0;
+    if (c1_1 !== -1) m1++;
+    if (c1_2 !== -1 && c1_2 !== c1_1) m1++;
+    totalMarks += m1;
+    renderFeedback('ms_1', m1, 2, [
+      'Watch a video tour of the Great Hall',
+      'View/check ticket prices',
+      'Check if the tearoom is open on Sundays / opening times',
+      'Book guided tour tickets online in advance'
+    ]);
+
+    // Q2 (2 marks - 2 distinct functional requirements)
+    const q2Clusters = [
+      [['snow', 'report', 'lift', 'status'], ['display', 'view', 'show', 'live', 'check', 'get', 'retrieve']],
+      [['buy', 'purchase', 'order', 'pass'], ['pass', 'online', 'database', 'table', 'store', 'insert', 'save']],
+      [['log in', 'login', 'sign in', 'account'], ['any page', 'every page', 'member', 'customer', 'table', 'database']],
+      [['link', 'navigate', 'navigation'], ['home', 'lift', 'pass', 'every page', 'any page', 'back', 'return']]
+    ];
+    const c2_1 = matchClusters(document.getElementById('q2_1').value, q2Clusters);
+    const c2_2 = matchClusters(document.getElementById('q2_2').value, q2Clusters);
+    let m2 = 0;
+    if (c2_1 !== -1) m2++;
+    if (c2_2 !== -1 && c2_2 !== c2_1) m2++;
+    totalMarks += m2;
+    renderFeedback('ms_2', m2, 2, [
+      'Links from homepage to Lift Status and Buy Passes pages (and links back to homepage from every page)',
+      'Access login/account page from any page',
+      'Display live snow reports / lift status',
+      'Database access: verify login in Customer table / record purchased pass in Pass table'
+    ]);
+
+    // Q3 (1 mark - ignores background colour distractor)
+    const q3Clusters = [
+      [['listen', 'play', 'audio', 'sound'], ['safety', 'instruction', 'language', 'clip']],
+      [['link', 'navigate', 'navigation', 'back', 'return', 'exit', 'leave'], ['safety gear', 'home', 'other page', 'page']]
+    ];
+    const m3 = matchClusters(document.getElementById('q3_1').value, q3Clusters) !== -1 ? 1 : 0;
+    totalMarks += m3;
+    renderFeedback('ms_3', m3, 1, [
+      'Play audio clips of safety instructions in different languages',
+      'Add a navigation link from the Safety Gear page back to the Home page / other pages (Note: background colour is aesthetic, not a functional requirement)'
+    ]);
+
+    // Q4 (1 mark - ignores banner logo distractor)
+    const q4Clusters = [
+      [['photo', 'picture', 'video', 'clip'], ['display', 'view', 'show', 'dog', 'cat', 'rabbit', 'animal']],
+      [['link', 'navigate', 'page'], ['dog', 'cat', 'rabbit']],
+      [['applicant', 'table', 'database', 'save', 'store', 'insert', 'record'], ['form', 'enquiry', 'applicant', 'detail']]
+    ];
+    const m4 = matchClusters(document.getElementById('q4_1').value, q4Clusters) !== -1 ? 1 : 0;
+    totalMarks += m4;
+    renderFeedback('ms_4', m4, 1, [
+      'Display photos and video clips of animals on Dogs, Cats, and Rabbits pages',
+      'Links to separate pages for Dogs, Cats, and Rabbits',
+      'Store adoption enquiry form details in the Applicant database table (Note: banner logo placement is a UI/wireframe layout requirement)'
+    ]);
+
+    // Q5 (2 marks - 2 distinct database interactions)
+    const q5Clusters = [
+      [['book'], ['search', 'find', 'query', 'read', 'select', 'author', 'retrieve']],
+      [['book'], ['update', 'stock', 'order', 'basket', 'wishlist', 'save', 'add']],
+      [['member'], ['order', 'purchase', 'buy', 'store', 'save', 'update', 'record']],
+      [['member'], ['wishlist', 'save', 'add', 'store', 'update', 'login', 'sign in']]
+    ];
+    const c5_1 = matchClusters(document.getElementById('q5_1').value, q5Clusters);
+    const c5_2 = matchClusters(document.getElementById('q5_2').value, q5Clusters);
+    let m5 = 0;
+    if (c5_1 !== -1) m5++;
+    if (c5_2 !== -1 && c5_2 !== c5_1) m5++;
+    totalMarks += m5;
+    renderFeedback('ms_5', m5, 2, [
+      'Book table: search for books by author / retrieve book details',
+      'Book table: update stock / order book item',
+      'Member table: record book order / save book to member wishlist / verify member login'
+    ]);
+
+    // Q6 (2 marks - one-way Home->Contact vs two-way Home<->Events)
+    const q6Text = document.getElementById('q6_1').value + ' ' + document.getElementById('q6_2').value;
+    let m6 = 0;
+    if (matchClusters(q6Text, [[['one-way', 'one way', 'single', 'only go', 'cannot return', 'no link back', 'does not link back'], ['contact', 'home']]]) !== -1) m6++;
+    if (matchClusters(q6Text, [[['two-way', 'two way', 'both', 'double', 'back and forth', 'return'], ['event', 'home']]]) !== -1) m6++;
+    totalMarks += m6;
+    renderFeedback('ms_6', m6, 2, [
+      'Home Page to Contact has a single-headed arrow showing a one-way link (users can go from Home Page to Contact, but cannot navigate directly back from Contact to Home Page) (1 mark)',
+      'Home Page to Events has a double-headed arrow showing a two-way internal link (users can navigate in both directions) (1 mark)'
+    ]);
+
+    // Q7 (2 marks - any 2 of the 3 SQA structure diagram rules)
+    const q7Clusters = [
+      [['all', 'every', 'each'], ['page', 'website', 'part']],
+      [['internal'], ['arrow', 'direction', 'link']],
+      [['external'], ['arrow', 'direction', 'link']]
+    ];
+    const c7_1 = matchClusters(document.getElementById('q7_1').value, q7Clusters);
+    const c7_2 = matchClusters(document.getElementById('q7_2').value, q7Clusters);
+    let m7 = 0;
+    if (c7_1 !== -1) m7++;
+    if (c7_2 !== -1 && c7_2 !== c7_1) m7++;
+    totalMarks += m7;
+    renderFeedback('ms_7', m7, 2, [
+      'All of the pages that will be part of the website',
+      'Links between internal pages using arrows to indicate link direction',
+      'Links to external pages using arrows to indicate link direction'
+    ]);
+
+    // Q8 (1 mark - media format + vertical position)
+    const q8Clusters = [
+      [['video', 'mp4', 'highlights.mp4'], ['below', 'under', 'above', 'between', 'middle', 'heading', 'paragraph', 'summary', 'top', 'bottom']],
+      [['text', 'paragraph'], ['below', 'under', 'above', 'between', 'video', 'mp4', 'link']]
+    ];
+    const m8 = matchClusters(document.getElementById('q8_1').value, q8Clusters) !== -1 ? 1 : 0;
+    totalMarks += m8;
+    renderFeedback('ms_8', m8, 1, [
+      'Video (highlights.mp4) positioned vertically below the Match Report heading and above the match summary paragraph text',
+      'Text (Match summary paragraph) positioned below the video (highlights.mp4) and above the navigational links'
+    ]);
+
+    // Q9 (1 mark - consistency across multiple pages)
+    const q9Clusters = [
+      [['consisten'], ['page', 'multiple', 'across', 'layout', 'navigation', 'nav', 'header', 'design']]
+    ];
+    const m9 = matchClusters(document.getElementById('q9_1').value, q9Clusters) !== -1 ? 1 : 0;
+    totalMarks += m9;
+    renderFeedback('ms_9', m9, 1, [
+      'Consistency across multiple pages (e.g. keeping the navigation bar and page heading in the same position across pages)'
+    ]);
+
+    // Q10 (1 mark - definition of both end-user and functional requirements)
+    const q10Clusters = [
+      [['task', 'user wants', 'carry out', 'do on'], ['process', 'database', 'perform', 'system']]
+    ];
+    const m10 = matchClusters(document.getElementById('q10_1').value, q10Clusters) !== -1 ? 1 : 0;
+    totalMarks += m10;
+    renderFeedback('ms_10', m10, 1, [
+      'End-user requirements are the tasks that a user wants to carry out on the website, whereas functional requirements are the processes the website must perform and any communication with databases'
+    ]);
+
+    const pct = Math.round((totalMarks / 15) * 100);
+    let band = 'Keep practising SQA phrasing';
+    if (pct >= 70) band = 'Grade A Standard';
+    else if (pct >= 60) band = 'Grade B Standard';
+    else if (pct >= 50) band = 'Grade C Standard';
+
+    document.getElementById('totalScoreDisplay').textContent = `Final Score: ${totalMarks} / 15 Marks (${pct}%)`;
+    document.getElementById('gradeDisplay').textContent = `Performance Band: ${band} — Multiple valid SQA answers are credited automatically below each question.`;
     const panel = document.getElementById('resultPanel');
     panel.style.display = 'block';
     panel.scrollIntoView({ behavior: 'smooth' });
   }
 
-  function resetExam() {
+  function resetQuiz() {
     clearInterval(timerId);
     secondsLeft = 15 * 60;
-    isSubmitted = false;
+    submitted = false;
     const timerEl = document.getElementById('timerDisplay');
     timerEl.textContent = '15:00';
     timerEl.classList.remove('low');
     document.querySelectorAll('input[type="text"]').forEach(i => i.value = '');
-    document.querySelectorAll('select').forEach(s => s.selectedIndex = 0);
     document.querySelectorAll('.ms-box').forEach(m => m.style.display = 'none');
     document.getElementById('resultPanel').style.display = 'none';
     runTimer();
